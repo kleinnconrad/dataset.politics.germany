@@ -809,6 +809,8 @@ jurisdiction = "DE"
 feeds = ["https://bsw-vg.de/feed/"]
 fetch_pages = true
 added = 2026-10-19
+removed = 2026-12-02
+removed_reason = "broken since 2026-10-23: robots.txt unreachable (ConnectError): https://bsw-vg.de/robots.txt"
 
 # feeds: 110 h, 311 h
 [[press_source]]
@@ -1064,3 +1066,91 @@ feeds = ["https://staatskanzlei.hessen.de/presse/news-archiv?type=rss"]
 status = "no_feed"
 reason = "no readable feed found"
 checked = 2026-11-01
+
+[[excluded]]
+id = "state_bb"
+name = "Staatskanzlei des Landes Brandenburg"
+homepage = "https://www.brandenburg.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-BB"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_hb"
+name = "Senat der Freien Hansestadt Bremen"
+homepage = "https://www.bremen.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-HB"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_he_2"
+name = "Hessische Staatskanzlei"
+homepage = "https://hessen.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-HE"
+status = "inactive"
+reason = "no feed with recent items"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_mv"
+name = "Staatskanzlei Mecklenburg-Vorpommern"
+homepage = "https://www.land-mv.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-MV"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_nw"
+name = "Staatskanzlei des Landes Nordrhein-Westfalen"
+homepage = "https://www.land.nrw"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-NW"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_rp"
+name = "Staatskanzlei Rheinland-Pfalz"
+homepage = "https://www.rlp.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-RP"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_sn"
+name = "Sächsische Staatskanzlei"
+homepage = "https://www.sachsen.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-SN"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
+
+[[excluded]]
+id = "state_th"
+name = "Thüringer Staatskanzlei"
+homepage = "https://thueringen.de"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-TH"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2026-12-02
