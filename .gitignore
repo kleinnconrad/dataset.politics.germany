@@ -31,3 +31,4 @@ build/
 
 # Local feature tables built by scripts/build_features.py
 features/
+.claude/cache/
