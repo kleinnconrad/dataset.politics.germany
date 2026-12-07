@@ -83,3 +83,23 @@ def test_politicians_are_resolved_through_wikidata(fake_web, make_ctx, monkeypat
     record = read_dataset(ctx.settings.output_dir, "wikipedia_pageviews")[0]
     assert record["entity_type"] == "politician" and record["wikidata_qid"] == "Q42"
     assert record["daily_views"] == {"2026-10-19": 42} and record["backfilled"] is False
+
+
+def test_politician_with_a_new_id_continues_after_the_views_stored_under_the_old_id(fake_web, make_ctx,
+                                                                                      monkeypatch) -> None:
+    monkeypatch.setattr(pageviews, "PARTIES", ())
+    ctx = make_ctx()
+    ctx.seen("wikipedia_pageviews").mark("79412", "Alexander Dobrindt", date(2026, 10, 12),
+                                         data={"last_day": "2026-10-17"})
+    save_politicians(ctx.settings.state_dir, {"11003516": Politician(
+        name="Alexander Dobrindt", wikidata_qid="Q85783", abgeordnetenwatch_id="79412")})
+    fake_web.add(pageviews.WIKIDATA_API_URL,
+                 {"entities": {"Q85783": {"sitelinks": {"dewiki": {"title": "Alexander Dobrindt"}}}}})
+    fake_web.add(pageviews._article_url("Alexander Dobrindt", date(2026, 10, 18), date(2026, 10, 19)),
+                 views_response([("2026-10-18", 7), ("2026-10-19", 9)]))
+
+    PageviewsCollector().collect(ctx, CollectorEntry(first_run=ctx.today))
+
+    record = read_dataset(ctx.settings.output_dir, "wikipedia_pageviews")[0]
+    assert record["entity_id"] == "11003516"
+    assert record["daily_views"] == {"2026-10-18": 7, "2026-10-19": 9}

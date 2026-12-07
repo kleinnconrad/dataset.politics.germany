@@ -15,7 +15,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 
 # ISO 3166-2 codes of Germany and its states
 StateCode = Literal["DE-BW", "DE-BY", "DE-BE", "DE-BB", "DE-HB", "DE-HH", "DE-HE", "DE-MV", "DE-NI", "DE-NW",
@@ -172,7 +172,7 @@ class PollRecord(RecordBase):
 
 class PageviewRecord(RecordBase):
     """Daily views of the German Wikipedia article of a party or politician."""
-    entity_id: str = Field(description="Party code, or politician id at abgeordnetenwatch.")
+    entity_id: str = Field(description="Party code, or politician id as in politicians: the id of the Bundestag, or the abgeordnetenwatch id in records written before the registry moved to the Bundestag.")
     entity_type: Literal["party", "politician"] = Field(description="Type of the entity.")
     wikipedia_title: str = Field(description="Title of the article in the German Wikipedia.")
     wikidata_qid: Optional[str] = Field(description="Wikidata id of the entity.")
@@ -237,8 +237,8 @@ class TextAnnotationRecord(RecordBase):
     party_roles: dict[str, ActorRole] = Field(description="Role of each mentioned party.")
     party_tone: dict[str, Tone] = Field(description="Tone toward each mentioned party.")
     quoted_parties: list[AnnotationParty] = Field(description="Parties whose representatives are quoted.")
-    mentioned_politicians: list[str] = Field(description="abgeordnetenwatch ids of the named politicians that are in the entity registry.")
-    politician_tone: dict[str, Tone] = Field(description="Tone toward each resolved politician, by abgeordnetenwatch id.")
+    mentioned_politicians: list[str] = Field(description="Ids of the named politicians that are in the entity registry, as in politicians: ids of the Bundestag, or abgeordnetenwatch ids in records written before the registry moved to the Bundestag.")
+    politician_tone: dict[str, Tone] = Field(description="Tone toward each resolved politician, by politician id.")
     unresolved_person_count: int = Field(description="Number of named persons that are not in the entity registry. Their names are not stored.")
     overall_tone: Tone = Field(description="Overall tone of the item.")
     government_tone: GovernmentTone = Field(description="Tone toward the federal government.")
@@ -274,7 +274,7 @@ class MpVoteRecord(RecordBase):
     """The vote of one member in one roll-call vote."""
     vote_id: str = Field(description="Id of the vote at the source, as in roll_call_votes.")
     vote_date: date = Field(description="Date of the vote.")
-    politician_id: str = Field(description="Id of the politician at abgeordnetenwatch. For votes from the Bundestag, assigned by matching the member's name to the politician registry.")
+    politician_id: str = Field(description="Id of the politician as in politicians: the id of the Bundestag, or the abgeordnetenwatch id in records written before the registry moved to the Bundestag. For votes from the Bundestag, assigned by matching the member's name to the politician registry.")
     faction: str = Field(description="Parliamentary group at the time of the vote as party code, NONE for members without a group.")
     vote: VoteChoice = Field(description="The member's vote.")
     voted_against_faction: bool = Field(description="True if the member voted yes while the group cast more no than yes votes, or no while it cast more yes than no votes. Always false for members without a group.")
@@ -300,12 +300,13 @@ class ProcedureRecord(RecordBase):
 
 class PoliticianRecord(RecordBase):
     """A politician with a current mandate, recorded when the entry appears or changes."""
-    politician_id: str = Field(description="Id of the politician at abgeordnetenwatch.")
+    politician_id: str = Field(description="Eight-digit id of the member in the master data of the Bundestag (source_id bundestag); the id at abgeordnetenwatch in the records from abgeordnetenwatch.")
     name: str = Field(description="Full name.")
     party: Optional[Literal[PartyCode, "NONE"]] = Field(description="Current party as party code; NONE without party; OTHER for parties not in the registry; null if unknown.")
-    sex: Optional[Literal["female", "male", "diverse"]] = Field(description="Sex as stated by abgeordnetenwatch.")
+    sex: Optional[Literal["female", "male", "diverse"]] = Field(description="Sex as stated by the source.")
     year_of_birth: Optional[int] = Field(description="Year of birth.")
-    wikidata_qid: Optional[str] = Field(description="Wikidata id.")
+    wikidata_qid: Optional[str] = Field(description="Wikidata id; for members of the Bundestag found by the id of the Bundestag or by name in the members of the electoral period at Wikidata.")
+    abgeordnetenwatch_id: Optional[str] = Field(description="Id of the politician at abgeordnetenwatch, which links the records written before the registry moved to the Bundestag; null for members who were not in the registry of abgeordnetenwatch.")
     mandates: list[dict[str, Optional[str]]] = Field(description="Current mandates with parliament, period, faction (party code, NONE without group), constituency and electoral_list the member stood in (null if none), mandate_won (constituency, list or moved_up), start_date and end_date (YYYY-MM-DD; null if equal to the start or end of the period).")
 
 

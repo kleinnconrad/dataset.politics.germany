@@ -46,17 +46,21 @@ class Article:
     """The Wikipedia article of an entity.
 
     Attributes:
-        entity_id (str): Party code or abgeordnetenwatch politician id.
+        entity_id (str): Party code or politician id.
         entity_type (str): party or politician.
         title (str): Current article title.
         wikidata_qid (Optional[str]): Wikidata id, if known.
         history_start (date): First day to fetch for a new entity.
+        previous_entity_id (Optional[str]): Earlier id of the entity (the
+            abgeordnetenwatch id of a politician); the views stored under it
+            are not fetched again.
     """
     entity_id: str
     entity_type: str
     title: str
     wikidata_qid: Optional[str]
     history_start: date
+    previous_entity_id: Optional[str] = None
 
 
 def _batches(values: Sequence[str], size: int) -> Iterator[Sequence[str]]:
@@ -170,7 +174,8 @@ class PageviewsCollector(Collector):
         politician_start = ctx.today - timedelta(days=POLITICIAN_HISTORY_DAYS)
         for politician_id, qid in sorted(qids.items()):
             if qid in titles:
-                articles.append(Article(politician_id, "politician", titles[qid], qid, politician_start))
+                articles.append(Article(politician_id, "politician", titles[qid], qid, politician_start,
+                                        politicians[politician_id].abgeordnetenwatch_id))
         return articles
 
     def collect(self, ctx: RunContext, entry: CollectorEntry) -> CollectorResult:
@@ -196,6 +201,8 @@ class PageviewsCollector(Collector):
                 complete = False
                 break
             previous = seen.get(article.entity_id)
+            if previous is None and article.previous_entity_id:
+                previous = seen.get(article.previous_entity_id)
             last_day = previous.data.get("last_day") if previous else None
             start = date.fromisoformat(last_day) + timedelta(days=1) if last_day else article.history_start
             if start > end:

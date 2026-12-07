@@ -13,6 +13,7 @@ from collectors.bundestag_votes import (
     BundestagVotesCollector,
     ListedVote,
     MemberMatcher,
+    MemberVote,
     VoteFile,
     fold_name,
     load_aliases,
@@ -20,9 +21,10 @@ from collectors.bundestag_votes import (
     parse_list_page,
     parse_vote_file,
     parse_vote_list,
+    party_code,
+    tally_votes,
 )
 from collectors.feeds import TdmReservedError
-from collectors.parliament import tally_votes
 from conftest import FIXTURES_DIR, read_dataset
 from entities import Mandate, Politician, save_politicians
 from state import CollectorEntry
@@ -224,7 +226,7 @@ def test_collect_writes_the_votes_from_the_first_vote_date_on(fake_web, make_ctx
     assert sea_guardian["source_id"] == "bundestag" and sea_guardian["license"] == LICENSE
     assert sea_guardian["source_url"] == "https://www.bundestag.de/resource/blob/1233224/20261113_4_xls.xlsx"
     assert sea_guardian["topics"] == [] and sea_guardian["printed_papers"] == [] and sea_guardian["accepted"] is None
-    assert sea_guardian["schema_version"] == "1.1"
+    assert sea_guardian["schema_version"] == "1.2"
     member_records = {(r["vote_id"], r["politician_id"]): r for r in read_dataset(ctx.settings.output_dir, "mp_votes")}
     assert member_records[("21-109-4", "182827")]["vote"] == "yes"
     assert member_records[("21-109-4", "145841")]["vote"] == "no_show"
@@ -301,3 +303,31 @@ def test_empty_registry_and_unknown_period_raise(fake_web, make_ctx, tmp_path) -
         collector(tmp_path).collect(make_ctx(), CollectorEntry(first_run=date(2026, 10, 20)))
     with pytest.raises(ValueError):
         BundestagVotesCollector._fields(VoteFile(period=22, session=1, number=1, members=()), list_entries()[0], [])
+
+
+def test_party_code_maps_group_and_party_labels() -> None:
+    assert party_code("BÜNDNIS 90/\u00adDIE GRÜNEN") == "GRUENE"
+    assert party_code("BÜ90/GR") == "GRUENE"
+    assert party_code("CDU/CSU") == "CDU_CSU"
+    assert party_code("Die Linke. (Gruppe)") == "LINKE"
+    assert party_code("BSW (Gruppe)") == "BSW"
+    assert party_code("fraktionslos") == "NONE"
+    assert party_code("parteilos") == "NONE"
+    assert party_code("Bündnis Deutschland") == "OTHER"
+    assert party_code(None) is None
+
+
+def test_tally_votes_computes_rice_index_and_defectors() -> None:
+    members = (
+        [MemberVote(None, str(i), "CDU_CSU", "yes") for i in range(4)]
+        + [MemberVote(None, "10", "CDU_CSU", "no"), MemberVote(None, "11", "CDU_CSU", "no_show")]
+        + [MemberVote(None, "20", "SPD", "yes"), MemberVote(None, "21", "SPD", "no")]
+        + [MemberVote(None, "30", "LINKE", "abstain")]
+        + [MemberVote(None, "40", "NONE", "yes"), MemberVote(None, "41", "NONE", "no")]
+    )
+    tally = tally_votes(members)
+    assert (tally["yes"], tally["no"], tally["abstain"], tally["no_show"]) == (6, 3, 1, 1)
+    assert tally["by_faction"]["CDU_CSU"] == {"yes": 4, "no": 1, "abstain": 0, "no_show": 1}
+    assert tally["cohesion"] == {"CDU_CSU": 0.6, "LINKE": None, "SPD": 0.0}
+    # A tied group has no majority, so nobody in it defects; NONE is not a group
+    assert tally["defectors"] == {"CDU_CSU": 1, "LINKE": 0, "SPD": 0}

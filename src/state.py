@@ -20,7 +20,7 @@ import json
 import logging
 import os
 import tempfile
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -340,6 +340,20 @@ class CollectorStates:
         if name not in self._entries:
             self._entries[name] = CollectorEntry(first_run=today)
         return self._entries[name]
+
+    def remove(self, names: Iterable[str]) -> list[str]:
+        """Removes the entries of collectors that no longer exist.
+
+        Args:
+            names: Names of the collectors to remove.
+
+        Returns:
+            list[str]: The names whose entries were removed.
+        """
+        removed = sorted(name for name in set(names) if name in self._entries)
+        for name in removed:
+            del self._entries[name]
+        return removed
 
     def update(self, name: str, **changes: Any) -> CollectorEntry:
         """Changes fields of a collector entry.
