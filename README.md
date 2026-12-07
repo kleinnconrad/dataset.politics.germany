@@ -79,8 +79,8 @@ The table lists the variables that carry content and the dataset (table) that st
 | `party_roles` | `text_annotations` | Role of each mentioned party: initiator, target or commentator | `{"CSU": "Commentator", "GRUENE": "Target", "SPD": "Target", "LINKE": "Target"}` |
 | `party_tone` | `text_annotations` | Tone toward each mentioned party | `{"CSU": "Neutral", "GRUENE": "Negative", "SPD": "Negative", "LINKE": "Negative"}` |
 | `quoted_parties` | `text_annotations` | Parties whose representatives are quoted | `["CSU"]` |
-| `mentioned_politicians` | `text_annotations` | abgeordnetenwatch ids of the named politicians in the registry | `["79412"]` |
-| `politician_tone` | `text_annotations` | Tone toward each named politician of the registry | `{"79412": "Neutral"}` |
+| `mentioned_politicians` | `text_annotations` | Ids of the named politicians in the registry (Bundestag ids; abgeordnetenwatch ids in records before the switch to the Bundestag master data) | `["11003516"]` |
+| `politician_tone` | `text_annotations` | Tone toward each named politician of the registry | `{"11003516": "Neutral"}` |
 | `unresolved_person_count` | `text_annotations` | Number of named persons not in the registry (names are not stored) | `1` |
 | `overall_tone` | `text_annotations` | Overall tone of the item | `Negative` |
 | `government_tone` | `text_annotations` | Tone toward the federal government | `Neutral` |
@@ -119,7 +119,8 @@ The table lists the variables that carry content and the dataset (table) that st
 | `latest_document_date` | `parliamentary_procedures` | Date of the latest document of the procedure | `2026-10-16` |
 | `name` | `politicians` | Full name | `Alexander Dobrindt` |
 | `party` | `politicians` | Current party as party code (`NONE` without a party) | `CSU` |
-| `sex` | `politicians` | Sex as stated by abgeordnetenwatch | `male` |
+| `sex` | `politicians` | Sex as stated in the master data of the Bundestag | `male` |
+| `abgeordnetenwatch_id` | `politicians` | Id of the member at abgeordnetenwatch, which links the records written before the switch to the Bundestag master data; null for members who were not in the abgeordnetenwatch registry | `79412` |
 | `year_of_birth` | `politicians` | Year of birth | `1970` |
 | `mandates` | `politicians` | Current mandates: parliament, period, faction, constituency, electoral list, how the mandate was won, start and end date | `[{"parliament": "Bundestag", "period": "Bundestag 2025 - 2029", "faction": "CDU_CSU", "constituency": "225 - Weilheim", "electoral_list": "Landesliste Bayern", "start_date": null, "end_date": null, "mandate_won": "constituency"}]` |
 
@@ -553,7 +554,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `roll_call_votes` | Roll-call votes of the Bundestag with counts, cohesion and defectors per parliamentary group, and the printed papers (Drucksachen) they refer to | abgeordnetenwatch.de (until 2026-11-13), Deutscher Bundestag (from 2026-11-14) | event |
 | `mp_votes` | The vote of each member in each roll-call vote | abgeordnetenwatch.de (until 2026-11-13), Deutscher Bundestag (from 2026-11-14) | event |
 | `parliamentary_procedures` | Procedures of the Bundestag and Bundesrat (bills, motions, interpellations), recorded when they appear or change | Bundestag DIP | change |
-| `politicians` | Members of the Bundestag and the 16 state parliaments with party, mandates and Wikidata id, recorded when they appear or change | abgeordnetenwatch.de | change |
+| `politicians` | Current members of the Bundestag with party, mandates, Wikidata id and abgeordnetenwatch id, recorded when they appear or change; until 2026-11-17 also the members of the 16 state parliaments | Deutscher Bundestag (master data; abgeordnetenwatch.de until 2026-11-17) | change |
 
 > [!IMPORTANT]
 > **`news_items` and `press_releases` differ in who publishes the text.**
@@ -653,12 +654,13 @@ erDiagram
         float others_share "share of all other parties in percent"
     }
     politicians {
-        string politician_id PK "abgeordnetenwatch id"
+        string politician_id PK "Bundestag id (abgeordnetenwatch id in older records)"
         string name "full name"
         string party FK "party code, NONE without party"
         string sex "female, male or diverse"
         int year_of_birth "year of birth"
         string wikidata_qid "Wikidata id, e.g. Q85783"
+        string abgeordnetenwatch_id "abgeordnetenwatch id, links older records"
         list mandates "current mandates: parliament, period, faction, constituency, list"
     }
     roll_call_votes {
@@ -796,7 +798,9 @@ erDiagram
 
 **Reading the joins:**
 - `politicians`, `parliamentary_procedures` and revised items have several records per key; for a point in time t, use the record with the highest revision observed at or before t.
-- `politicians` holds the members with a current mandate. Members of the previous Bundestag who left have votes in `mp_votes` but no entry in `politicians`.
+- `politicians` holds the current members of the Bundestag. Members of the previous Bundestag who left have votes in `mp_votes` but no entry in `politicians`; the members of the state parliaments are no longer covered (records until 2026-11-17 contain them).
+- `politician_id` is the eight-digit Bundestag id (new records of `politicians` and of `mp_votes`, the latter matched by name). Records written before the switch carry abgeordnetenwatch ids in `politicians.politician_id`, `mp_votes.politician_id`, `text_annotations.mentioned_politicians` and `politician_tone`, and `wikipedia_pageviews.entity_id`; `politicians.abgeordnetenwatch_id` links the two. The data in `data/` is not rewritten.
+- Members without a Wikidata id get no Wikipedia pageviews. When a new electoral period starts, `WIKIDATA_TERMS` (`bundestag_members.py`) and `PERIOD_LABELS` (`bundestag_votes.py`) must be extended.
 - An item has one annotation per `extraction_hash`, and none if it was stored without labels.
 - `mentioned_politicians` holds only names that resolved to the registry; the others are counted in `unresolved_person_count`.
 - The DIP API finds the procedure of a printed paper with the filter `f.dokumentnummer`.
@@ -805,7 +809,7 @@ erDiagram
 
 One record per dataset, taken from the data the pipeline collected. Most examples are linked:
 - **News and annotation:** the Bild article on the Berlin coalition talks (`news_items`) has its Gemini labels in `text_annotations` (`item_id`).
-- **Politician:** the labels name politician `79412`, Alexander Dobrindt. He appears in `politicians`, in `wikipedia_pageviews` (`entity_id`) and in `mp_votes` (`politician_id`).
+- **Politician:** the labels name politician `79412`, Alexander Dobrindt; 79412 is his abgeordnetenwatch id, which the records written before the switch to the Bundestag master data use as `politician_id`. In `politicians` he has the Bundestag id `11003516` and the field `abgeordnetenwatch_id` `79412`. He appears in `politicians`, in `wikipedia_pageviews` (`entity_id`) and in `mp_votes` (`politician_id`).
 - **Vote:** his vote belongs to roll-call vote `6731` in `roll_call_votes` (`vote_id`).
 
 The values are unchanged from the data files, where each record is one line; here they are formatted for reading. Only `daily_views` of the pageviews example is shortened.
@@ -853,22 +857,23 @@ The values are unchanged from the data files, where each record is one line; her
 
 ```json
 {
-  "record_id": "aw-politician:79412",
+  "record_id": "bt-politician:11003516",
   "revision": 0,
   "dataset": "politicians",
-  "schema_version": "1.0",
-  "observed_at": "2026-10-19T18:44:45Z",
-  "source_id": "abgeordnetenwatch",
-  "source_url": "https://www.abgeordnetenwatch.de/api/v2/politicians/79412",
-  "license": "CC0-1.0",
+  "schema_version": "1.2",
+  "observed_at": "2026-12-08T01:20:00Z",
+  "source_id": "bundestag",
+  "source_url": "https://www.bundestag.de/resource/blob/472878/MdB-Stammdaten.zip",
+  "license": "Deutscher Bundestag; official work (§ 5 UrhG)",
   "jurisdiction": "DE",
   "backfilled": false,
-  "politician_id": "79412",
+  "politician_id": "11003516",
   "name": "Alexander Dobrindt",
   "party": "CSU",
   "sex": "male",
   "year_of_birth": 1970,
   "wikidata_qid": "Q85783",
+  "abgeordnetenwatch_id": "79412",
   "mandates": [
     {
       "parliament": "Bundestag",
@@ -1268,13 +1273,14 @@ The values are unchanged from the data files, where each record is one line; her
 
 ## Sources and Fetch Rules
 
-- **APIs:** DAWUM (polls), abgeordnetenwatch.de API v2 (politicians, and roll-call votes until 2026-11-13; at most 30 requests per minute), Bundestag DIP API (procedures; API key), Wikimedia Pageviews API, MediaWiki and Wikidata APIs (article titles). These documented APIs are used under their API terms.
+- **APIs:** DAWUM (polls), Bundestag DIP API (procedures; API key), Wikimedia Pageviews API, MediaWiki and Wikidata APIs (article titles), and the Wikidata SPARQL service (query.wikidata.org; one query per run of `politicians` for the Wikidata ids of members that have none). These documented APIs are used under their API terms.
+- **Master data of the Bundestag:** the registry and `politicians` come from the master data (MdB-Stammdaten, XML in a ZIP archive) linked from https://www.bundestag.de/services/opendata. The records name the Deutscher Bundestag as source; the license is "Deutscher Bundestag; official work (§ 5 UrhG)". The abgeordnetenwatch API is no longer queried: it refuses automated requests since 2026-11-24. The roll-call votes until 2026-11-13 and the politicians until 2026-11-17 stay in the data with `source_id` abgeordnetenwatch.
 - **Roll-call lists of the Bundestag:** from 2026-11-14 the roll-call votes come from the XLSX lists that the Deutscher Bundestag publishes for each vote on www.bundestag.de, requested under its robots.txt. The results with the names of the members are also part of the plenary minutes, which are official works without copyright protection (§ 5 UrhG); the records name the Deutscher Bundestag as their source.
 - **Websites:** the news outlets and press-release sources in [config/sources.toml](config/sources.toml), read through RSS/Atom feeds, news sitemaps and, where permitted, the article pages.
 - **robots.txt:** every website request is checked against the robots.txt of its host for the user agent `GermanPoliticsDataset`, with the longest-match rule of RFC 9309. A crawl delay is honored; a host that requires more than 120 seconds is not fetched. A host whose robots.txt cannot be fetched is not requested again in the same run.
-- **Bot protection:** a source that answers with HTTP 401/403, a challenge page or a CAPTCHA is set to `blocked` and is not fetched again until it is reset by hand. This includes the abgeordnetenwatch API and the roll-call lists of the Bundestag: their collectors then have the status `blocked` in the run log. The pipeline does not use a headless browser.
+- **Bot protection:** a source that answers with HTTP 401/403, a challenge page or a CAPTCHA is set to `blocked` and is not fetched again until it is reset by hand. This applies, for example, to the roll-call lists of the Bundestag: their collectors then have the status `blocked` in the run log. The pipeline does not use a headless browser.
 - **Text and data mining reservations:** a source whose host or pages declare a machine-readable reservation (TDMRep header, `/.well-known/tdmrep.json` or meta tag) is set to `tdm_reserved` and is not used. For outlets whose robots.txt states a reservation under § 44b UrhG in plain text, article pages are not fetched (`fetch_pages = false`); their feed items are used with title and teaser only.
-- **Pacing:** at most one request per second per host (abgeordnetenwatch: one per 2.1 seconds), retries for server errors and rate limits.
+- **Pacing:** at most one request per second per host; retries for server errors and rate limits.
 - **Broken sources:** a source whose feeds fail on 7 consecutive runs is `broken` and is retried weekly.
 - **Source review:** on the first day of every month, `source_review.yml` checks the list and proposes removals, fixes and additions as a pull request (see [Workflows](#workflows)).
 
@@ -1284,7 +1290,6 @@ The values are unchanged from the data files, where each record is one line; her
 sequenceDiagram
     participant Action as GitHub Actions
     participant Run as main.py / pipeline.py
-    participant AW as abgeordnetenwatch
     participant BT as www.bundestag.de
     participant DIP as Bundestag DIP
     participant DAWUM as DAWUM
@@ -1294,7 +1299,8 @@ sequenceDiagram
     participant Store as storage.py / state.py
 
     Action->>Run: Pipeline run (Tuesdays and Fridays, 02:07 Europe/Berlin)
-    Run->>AW: Members of the Bundestag and the state parliaments (politician registry, once a week)
+    Run->>BT: Master data of the members of the Bundestag (politician registry, once a week)
+    Run->>Wiki: Wikidata ids of members without one (one SPARQL query)
     Run->>Web: Feeds and news sitemaps of all due sources
     loop Up to 400 new items (press releases first), in turns across the sources
         Run->>Web: Article page (metadata, lead text), where permitted
@@ -1323,8 +1329,8 @@ Each collector runs in isolation: a failure is logged in `data/state/collectors.
 | `data/<dataset>/year=YYYY/month=MM/<dataset>_YYYY-MM-DD.json` | Records of a dataset observed on one UTC day |
 | `data/state/seen/<dataset>.json` | Items already written, with content hash and revision |
 | `data/state/collectors.json` | First run, last run, failures and cursor per collector |
-| `data/state/sources.json` | Health status of the news and press-release sources and of the APIs and websites read directly (`abgeordnetenwatch`, `bundestag`) |
-| `data/state/politicians.json` | Politician registry used to resolve names in the annotations |
+| `data/state/sources.json` | Health status of the news and press-release sources and of the APIs and websites read directly (`bundestag`, and `abgeordnetenwatch` until 2026-11-24) |
+| `data/state/politicians.json` | Politician registry (current members of the Bundestag, keyed by Bundestag id) used to resolve names in the annotations and the member votes |
 | `data/state/run_log.jsonl` | One line per run with the outcome and counters of each collector |
 | `data/LICENSE.md` | License and attribution of the data |
 
@@ -1392,7 +1398,7 @@ uv run python src/generate_dataset_overview.py                   # README overvi
 uv run python src/source_review.py --report review.md --no-search # source review; changes config/sources.toml
 ```
 
-Secrets are read from a `.env` file in the repository root (`GEMINI_API_KEY=...`, `DIP_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_politics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `politicians`, `feeds`, `roll_call_votes`, `parliamentary_procedures`, `polls` and `wikipedia_pageviews`.
+Secrets are read from a `.env` file in the repository root (`GEMINI_API_KEY=...`, `DIP_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_politics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `politicians`, `feeds`, `bundestag_votes`, `parliamentary_procedures`, `polls` and `wikipedia_pageviews`. The pipeline removes the entries of retired collectors (`RETIRED_COLLECTORS`, currently `roll_call_votes`) from `data/state/collectors.json` at the start of a run.
 
 ## Continuous Integration
 

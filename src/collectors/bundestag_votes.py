@@ -11,20 +11,23 @@ FIRST_VOTE_DATE, downloads the XLSX list of each new vote and writes one
 ``roll_call_votes`` record per vote and one ``mp_votes`` record per member.
 The requests follow robots.txt and the TDM reservations of the host.
 
-Until 2026-11-13 the roll-call votes came from the abgeordnetenwatch API
-(``collectors/parliament.py``), which answers automated requests with a
-bot-protection challenge since 2026-11-24. This collector starts with the
+Until 2026-11-13 the roll-call votes came from the abgeordnetenwatch API,
+which answers automated requests with a bot-protection challenge since
+2026-11-24; that collector was removed. This collector starts with the
 votes after the last vote stored from abgeordnetenwatch, so that no vote is
 stored twice. Compared with the abgeordnetenwatch records, the records have
 the title that the Bundestag gives the vote, no topics or committees, no
 printed papers, and no result (``accepted`` is null).
 
-The lists contain no ids of the members. ``MemberMatcher`` assigns the
-abgeordnetenwatch id of the politician registry to each member by name; the
-members that cannot be matched are counted in the totals of the vote but get
-no ``mp_votes`` record. ``config/politician_aliases.toml`` lists names that
-the rules do not match.
+The lists contain no ids of the members. ``MemberMatcher`` assigns the id
+of the politician registry (the id of the Bundestag, see
+``collectors/bundestag_members.py``) to each member by name; the members that
+cannot be matched are counted in the totals of the vote but get no
+``mp_votes`` record. ``config/politician_aliases.toml`` lists names that the
+rules do not match. The member votes written before the registry moved to the
+ids of the Bundestag carry abgeordnetenwatch ids.
 """
+import html
 import io
 import logging
 import re
@@ -42,22 +45,15 @@ from bs4.element import NavigableString, Tag, TemplateString
 
 from collectors.base import Collector, CollectorResult, RunContext
 from collectors.feeds import TdmReservedError
-from collectors.parliament import (
-    MP_VOTES_DATASET,
-    VOTES_DATASET,
-    MemberVote,
-    group_majorities,
-    party_code,
-    tally_votes,
-    voted_against_group,
-)
-from entities import NO_FACTION, Politician, load_politicians, normalize_person_name
+from entities import NO_FACTION, Politician, load_politicians, normalize_person_name, resolve_party
 from schema import MpVoteRecord, RollCallVoteRecord
 from state import CollectorEntry, content_hash, is_backfilled
 
 logger = logging.getLogger(__name__)
 
 SOURCE_ID = "bundestag"
+VOTES_DATASET = "roll_call_votes"
+MP_VOTES_DATASET = "mp_votes"
 LICENSE = "Deutscher Bundestag; official work (§ 5 UrhG)"
 BASE_URL = "https://www.bundestag.de"
 LIST_PAGE_URL = f"{BASE_URL}/parlament/plenum/abstimmung/liste"
@@ -85,9 +81,138 @@ _DATE = re.compile(r"(\d{1,2})\.\s*([A-Za-zäÄ]+)\s+(\d{4})")
 _MONTHS: dict[str, int] = {name: number for number, name in enumerate(
     ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november",
      "dezember"), start=1)}
+VOTE_CHOICES: tuple[str, ...] = ("yes", "no", "abstain", "no_show")
+OTHER_PARTY = "OTHER"
 _SUFFIX = re.compile(r"\s*\([^)]*\)")
+_HTML_TAG = re.compile(r"<[^>]+>")
+# Soft hyphens and zero-width characters, which occur in some group names (e.g. "BÜNDNIS 90/\xadDIE GRÜNEN")
+_INVISIBLE_CHARS = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\ufeff"))
 _TRANSLITERATION = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ı": "i",
                                   "İ": "I"})
+
+
+# ---------------------------------------------------------------------------
+# Votes of the members
+# ---------------------------------------------------------------------------
+
+def clean_text(value: Any) -> str:
+    """Returns a label or title as plain text: no HTML tags, entities, invisible characters or extra spaces.
+
+    Args:
+        value: The raw value; anything but a string gives an empty string.
+
+    Returns:
+        str: The cleaned text.
+    """
+    if not isinstance(value, str):
+        return ""
+    text = html.unescape(_HTML_TAG.sub(" ", value)).translate(_INVISIBLE_CHARS)
+    return " ".join(text.split())
+
+
+def party_code(label: Any) -> Optional[str]:
+    """Returns the code of a party or parliamentary group label.
+
+    Args:
+        label: For example "BÜ90/GR", "CDU/CSU", "DIE LINKE." or "fraktionslos".
+
+    Returns:
+        Optional[str]: The party code, NONE without party or group, OTHER for
+        parties that are not in the registry, or None for an empty label.
+    """
+    text = clean_text(label)
+    if not text:
+        return None
+    code = resolve_party(text)
+    if code is None:
+        logger.debug("Label %r is not a known party; stored as %s.", text, OTHER_PARTY)
+        return OTHER_PARTY
+    return code
+
+
+@dataclass(frozen=True)
+class MemberVote:
+    """The vote of one member in a roll-call vote.
+
+    Attributes:
+        vote_url (Optional[str]): URL of the list the vote was read from.
+        politician_id (Optional[str]): Id of the politician; None if the member was not matched.
+        faction (str): Parliamentary group at the time of the vote as party code, NONE without group.
+        choice (str): yes, no, abstain or no_show.
+    """
+    vote_url: Optional[str]
+    politician_id: Optional[str]
+    faction: str
+    choice: str
+
+
+def group_majorities(members: list[MemberVote]) -> dict[str, Optional[str]]:
+    """Returns the yes/no majority of each parliamentary group.
+
+    Args:
+        members: The votes of the members.
+
+    Returns:
+        dict: yes or no by group, None if the group cast as many yes as no
+        votes. Members without a group (NONE) have no majority.
+    """
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    for member in members:
+        counts[member.faction][member.choice] += 1
+    majorities: dict[str, Optional[str]] = {}
+    for faction, count in counts.items():
+        if faction == NO_FACTION or count["yes"] == count["no"]:
+            majorities[faction] = None
+        else:
+            majorities[faction] = "yes" if count["yes"] > count["no"] else "no"
+    return majorities
+
+
+def voted_against_group(member: MemberVote, majorities: dict[str, Optional[str]]) -> bool:
+    """Tells whether a member voted yes or no against the yes/no majority of the group.
+
+    Args:
+        member: The vote of the member.
+        majorities: Result of ``group_majorities``.
+
+    Returns:
+        bool: True for a yes vote in a group with a no majority and vice versa.
+    """
+    majority = majorities.get(member.faction)
+    return member.choice in ("yes", "no") and majority is not None and member.choice != majority
+
+
+def tally_votes(members: list[MemberVote]) -> dict[str, Any]:
+    """Computes the counts, group counts, cohesion and defectors of a roll-call vote.
+
+    Args:
+        members: The votes of the members.
+
+    Returns:
+        dict: The fields yes, no, abstain, no_show, by_faction, cohesion and
+        defectors of the roll-call vote record. Cohesion is the Rice index
+        |yes - no| / (yes + no); groups without yes or no votes get None.
+        Members without a group (NONE) are counted in by_faction only.
+    """
+    totals: Counter[str] = Counter(member.choice for member in members)
+    by_faction: dict[str, dict[str, int]] = {}
+    for member in members:
+        by_faction.setdefault(member.faction, dict.fromkeys(VOTE_CHOICES, 0))[member.choice] += 1
+    majorities = group_majorities(members)
+    defectors: Counter[str] = Counter(member.faction for member in members if voted_against_group(member, majorities))
+    cohesion: dict[str, Optional[float]] = {}
+    for faction, count in by_faction.items():
+        if faction == NO_FACTION:
+            continue
+        cast = count["yes"] + count["no"]
+        cohesion[faction] = round(abs(count["yes"] - count["no"]) / cast, 4) if cast else None
+    groups = sorted(cohesion)
+    return {
+        "yes": totals["yes"], "no": totals["no"], "abstain": totals["abstain"], "no_show": totals["no_show"],
+        "by_faction": dict(sorted(by_faction.items())),
+        "cohesion": {faction: cohesion[faction] for faction in groups},
+        "defectors": {faction: defectors[faction] for faction in groups},
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -306,8 +431,15 @@ def fold_name(name: str) -> str:
     return normalize_person_name(name.translate(_TRANSLITERATION))
 
 
-def _first_part(folded_first_name: str) -> str:
-    """Returns the first given name: the first word, and of a hyphenated name the first part."""
+def first_given_name(folded_first_name: str) -> str:
+    """Returns the first given name: the first word, and of a hyphenated name the first part.
+
+    Args:
+        folded_first_name: First names as returned by ``fold_name``, e.g. "anna-lena maria".
+
+    Returns:
+        str: For example "anna".
+    """
     words = folded_first_name.split()
     return words[0].split("-")[0] if words else ""
 
@@ -338,7 +470,7 @@ def load_aliases(path: Path = ALIASES_PATH) -> dict[str, str]:
 
 
 class MemberMatcher:
-    """Assigns the abgeordnetenwatch id of the politician registry to the members in a roll-call list.
+    """Assigns the id of the politician registry to the members in a roll-call list.
 
     The rules, in this order: an entry of the alias file; the full name
     without suffixes such as "(Fulda)"; the first given name and the last
@@ -351,7 +483,7 @@ class MemberMatcher:
         """Builds the lookup tables.
 
         Args:
-            politicians: The politician registry, by abgeordnetenwatch id.
+            politicians: The politician registry, by politician id.
             aliases: Politician id by folded name, from ``load_aliases``.
         """
         self._aliases = aliases or {}
@@ -369,7 +501,7 @@ class MemberMatcher:
                 self._by_full_name[fold_name(name)].add(politician_id)
             folded_last = fold_name(last).split()
             if folded_last:
-                self._by_first_last[(_first_part(fold_name(first)), folded_last[-1])].add(politician_id)
+                self._by_first_last[(first_given_name(fold_name(first)), folded_last[-1])].add(politician_id)
 
     def __len__(self) -> int:
         return len(self._factions)
@@ -383,7 +515,7 @@ class MemberMatcher:
             group: Parliamentary group as party code (NONE without group), or None.
 
         Returns:
-            Optional[str]: The abgeordnetenwatch id, or None if no or several politicians match.
+            Optional[str]: The politician id, or None if no or several politicians match.
         """
         last_name = _SUFFIX.sub("", last_name).strip()
         full = fold_name(f"{first_name} {last_name}")
@@ -394,7 +526,7 @@ class MemberMatcher:
             return next(iter(candidates))
         folded_last = fold_name(last_name).split()
         if not candidates and folded_last:
-            candidates = self._by_first_last.get((_first_part(fold_name(first_name)), folded_last[-1]), set())
+            candidates = self._by_first_last.get((first_given_name(fold_name(first_name)), folded_last[-1]), set())
         if len(candidates) > 1 and group:
             candidates = {candidate for candidate in candidates if self._in_group(candidate, group)}
         return next(iter(candidates)) if len(candidates) == 1 else None

@@ -3,9 +3,13 @@ Registry of the parties and politicians of the dataset.
 
 Parties are a fixed table in this module: code, name, aliases, the ids used by
 DAWUM and candidate titles of the German Wikipedia article. Politicians are
-read from abgeordnetenwatch by the parliament collector and kept in
-``state/politicians.json``; the annotation resolves the names returned by the
-model against this registry, so that only politicians with a mandate are stored.
+the current members of the Bundestag, read from the master data of the
+Bundestag by ``collectors/bundestag_members.py`` and kept in
+``state/politicians.json``, keyed by the id of the Bundestag; the annotation
+resolves the names returned by the model against this registry, so that only
+politicians with a mandate are stored. Until 2026-11-17 the registry was read
+from abgeordnetenwatch, keyed by the abgeordnetenwatch id, and also held the
+members of the 16 state parliaments.
 """
 import logging
 import re
@@ -135,7 +139,7 @@ class Mandate(BaseModel):
     """A current mandate of a politician.
 
     Attributes:
-        parliament (str): Parliament label at abgeordnetenwatch, e.g. "Bundestag".
+        parliament (str): Parliament, e.g. "Bundestag".
         period (str): Electoral period label, e.g. "Bundestag 2025 - 2029".
         faction (Optional[str]): Parliamentary group as party code or NONE.
         constituency (Optional[str]): Constituency in which the politician stood, whether or not it was won.
@@ -153,7 +157,7 @@ class Mandate(BaseModel):
 
 
 class Politician(BaseModel):
-    """A politician of the registry, keyed by the abgeordnetenwatch id.
+    """A politician of the registry, keyed by the id of the Bundestag.
 
     Attributes:
         name (str): Full name.
@@ -163,6 +167,8 @@ class Politician(BaseModel):
         sex (Optional[str]): female, male or diverse.
         year_of_birth (Optional[int]): Year of birth.
         wikidata_qid (Optional[str]): Wikidata id.
+        abgeordnetenwatch_id (Optional[str]): Id of the politician at
+            abgeordnetenwatch, the key of the registry until 2026-11-17.
         mandates (list[Mandate]): Current mandates.
     """
     name: str
@@ -172,6 +178,7 @@ class Politician(BaseModel):
     sex: Optional[str] = None
     year_of_birth: Optional[int] = None
     wikidata_qid: Optional[str] = None
+    abgeordnetenwatch_id: Optional[str] = None
     mandates: list[Mandate] = Field(default_factory=list)
 
 
@@ -182,7 +189,7 @@ def load_politicians(state_dir: Path) -> dict[str, Politician]:
         state_dir: Folder of the state files.
 
     Returns:
-        dict[str, Politician]: Politicians by abgeordnetenwatch id.
+        dict[str, Politician]: Politicians by politician id.
     """
     entries = load_entries(state_dir / POLITICIANS_FILE, "politicians")
     return {key: Politician.model_validate(value) for key, value in entries.items()}
@@ -193,7 +200,7 @@ def save_politicians(state_dir: Path, politicians: dict[str, Politician]) -> Non
 
     Args:
         state_dir: Folder of the state files.
-        politicians: Politicians by abgeordnetenwatch id.
+        politicians: Politicians by politician id.
     """
     atomic_write_text(
         state_dir / POLITICIANS_FILE,
@@ -209,7 +216,7 @@ class PoliticianIndex:
         """Builds the lookup tables.
 
         Args:
-            politicians: Politicians by abgeordnetenwatch id.
+            politicians: Politicians by politician id.
         """
         self._by_full_name: dict[str, set[str]] = defaultdict(set)
         self._by_last_name: dict[str, set[str]] = defaultdict(set)
@@ -237,7 +244,7 @@ class PoliticianIndex:
             party: Party code suggested by the model, or None.
 
         Returns:
-            Optional[str]: The abgeordnetenwatch id, or None if unknown or ambiguous.
+            Optional[str]: The politician id, or None if unknown or ambiguous.
         """
         normalized = normalize_person_name(name)
         candidates = self._by_full_name.get(normalized, set())

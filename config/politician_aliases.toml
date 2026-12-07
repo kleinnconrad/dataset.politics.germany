@@ -6,10 +6,10 @@
 #
 # name: first and last name as in the columns Vorname and Name of the list, without a suffix
 #       such as "(Fulda)"
-# politician_id: abgeordnetenwatch id of the politician in data/state/politicians.json; check
-#       it against the registry before adding the entry
+# politician_id: id of the member in the master data of the Bundestag (eight digits), the key
+#       of data/state/politicians.json; check it against the registry before adding the entry
 #
 # Example:
 # [[alias]]
 # name = "Vorname Nachname"
-# politician_id = "123456"
+# politician_id = "11005123"

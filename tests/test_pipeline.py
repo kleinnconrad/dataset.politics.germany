@@ -223,3 +223,20 @@ def test_bundestag_votes_runs_in_the_scheduled_runs_and_the_backfill() -> None:
 
 def test_build_collectors_follows_the_order() -> None:
     assert [collector.name for collector in build_collectors(None)] == list(COLLECTOR_ORDER)
+
+
+def test_entries_of_retired_collectors_are_removed(tmp_path, fake_web) -> None:
+    settings = settings_for(tmp_path)
+    states = CollectorStates.load(settings.state_dir)
+    states.entry("roll_call_votes", RUN_STARTED.date())
+    states.entry("writer", RUN_STARTED.date())
+    settings.state_dir.mkdir(parents=True, exist_ok=True)
+    states.save()
+
+    run_pipeline(settings, [WritingCollector()], dry_run=True, web=fake_web.client(), clock=lambda: RUN_STARTED)
+    assert "roll_call_votes" in CollectorStates.load(settings.state_dir)._entries
+
+    run_pipeline(settings, [WritingCollector()], web=fake_web.client(), clock=lambda: RUN_STARTED)
+    entries = CollectorStates.load(settings.state_dir)._entries
+    assert "roll_call_votes" in pipeline.RETIRED_COLLECTORS
+    assert "roll_call_votes" not in entries and "writer" in entries

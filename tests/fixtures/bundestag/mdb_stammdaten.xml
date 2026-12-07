@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DOCUMENT>
+  <VERSION>1796632043</VERSION>
+  <MDB>
+    <ID>11003516</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Dobrindt</NACHNAME>
+        <VORNAME>Alexander</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL />
+        <AKAD_TITEL />
+        <HISTORIE_VON>17.10.2002</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>07.06.1970</GEBURTSDATUM>
+      <GESCHLECHT>männlich</GESCHLECHT>
+      <PARTEI_KURZ>CSU</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>20</WP>
+        <MDBWP_VON>26.10.2021</MDBWP_VON>
+        <MDBWP_BIS>25.03.2025</MDBWP_BIS>
+        <WKR_NUMMER>225</WKR_NUMMER>
+        <WKR_NAME>Weilheim</WKR_NAME>
+        <WKR_LAND>BY</WKR_LAND>
+        <LISTE />
+        <MANDATSART>Direktwahl</MANDATSART>
+        <INSTITUTIONEN />
+      </WAHLPERIODE>
+      <WAHLPERIODE>
+        <WP>21</WP>
+        <MDBWP_VON>25.03.2025</MDBWP_VON>
+        <MDBWP_BIS />
+        <WKR_NUMMER>225</WKR_NUMMER>
+        <WKR_NAME>Weilheim</WKR_NAME>
+        <WKR_LAND>BY</WKR_LAND>
+        <LISTE>BY</LISTE>
+        <MANDATSART>Direktwahl</MANDATSART>
+        <INSTITUTIONEN>
+          <INSTITUTION>
+            <INSART_LANG>Fraktion/Gruppe</INSART_LANG>
+            <INS_LANG>Fraktion der Christlich Demokratischen Union/Christlich - Sozialen Union</INS_LANG>
+            <MDBINS_VON>25.03.2025</MDBINS_VON>
+            <MDBINS_BIS />
+            <FKT_LANG />
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+          <INSTITUTION>
+            <INSART_LANG>Ausschuss</INSART_LANG>
+            <INS_LANG>Ausschuss für Inneres</INS_LANG>
+            <MDBINS_VON>25.03.2025</MDBINS_VON>
+            <MDBINS_BIS />
+            <FKT_LANG>Ordentliches Mitglied</FKT_LANG>
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+        </INSTITUTIONEN>
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+  <MDB>
+    <ID>11004853</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Stetten</NACHNAME>
+        <VORNAME>Christian</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL>Frhr.</ADEL>
+        <PRAEFIX>von</PRAEFIX>
+        <ANREDE_TITEL />
+        <AKAD_TITEL />
+        <HISTORIE_VON>26.10.2021</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>05.03.1970</GEBURTSDATUM>
+      <GESCHLECHT>männlich</GESCHLECHT>
+      <PARTEI_KURZ>CDU</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>21</WP>
+        <MDBWP_VON>25.03.2025</MDBWP_VON>
+        <MDBWP_BIS />
+        <WKR_NUMMER>268</WKR_NUMMER>
+        <WKR_NAME>Schwäbisch Hall – Hohenlohe</WKR_NAME>
+        <WKR_LAND>BW</WKR_LAND>
+        <LISTE>BW</LISTE>
+        <MANDATSART>Landesliste</MANDATSART>
+        <INSTITUTIONEN>
+          <INSTITUTION>
+            <INSART_LANG>Fraktion/Gruppe</INSART_LANG>
+            <INS_LANG>Fraktion der Christlich Demokratischen Union/Christlich - Sozialen Union</INS_LANG>
+            <MDBINS_VON>25.03.2025</MDBINS_VON>
+            <MDBINS_BIS />
+            <FKT_LANG />
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+        </INSTITUTIONEN>
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+  <MDB>
+    <ID>11005200</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Müller</NACHNAME>
+        <VORNAME>Jamila</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL />
+        <AKAD_TITEL />
+        <HISTORIE_VON>25.03.2025</HISTORIE_VON>
+        <HISTORIE_BIS>30.06.2025</HISTORIE_BIS>
+      </NAME>
+      <NAME>
+        <NACHNAME>Schäfer</NACHNAME>
+        <VORNAME>Jamila</VORNAME>
+        <ORTSZUSATZ>(München)</ORTSZUSATZ>
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL>Dr.</ANREDE_TITEL>
+        <AKAD_TITEL>Dr.</AKAD_TITEL>
+        <HISTORIE_VON>01.07.2025</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>14.10.1993</GEBURTSDATUM>
+      <GESCHLECHT>weiblich</GESCHLECHT>
+      <PARTEI_KURZ>BÜNDNIS 90/DIE GRÜNEN</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>21</WP>
+        <MDBWP_VON>25.03.2025</MDBWP_VON>
+        <MDBWP_BIS />
+        <WKR_NUMMER>219</WKR_NUMMER>
+        <WKR_NAME>München-Süd</WKR_NAME>
+        <WKR_LAND>BY</WKR_LAND>
+        <LISTE>BY</LISTE>
+        <MANDATSART>Direktwahl</MANDATSART>
+        <INSTITUTIONEN>
+          <INSTITUTION>
+            <INSART_LANG>Fraktion/Gruppe</INSART_LANG>
+            <INS_LANG>Fraktion BÜNDNIS 90/DIE GRÜNEN</INS_LANG>
+            <MDBINS_VON>25.03.2025</MDBINS_VON>
+            <MDBINS_BIS />
+            <FKT_LANG />
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+        </INSTITUTIONEN>
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+  <MDB>
+    <ID>11005629</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Naser</NACHNAME>
+        <VORNAME>Christoph</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL />
+        <AKAD_TITEL />
+        <HISTORIE_VON>27.05.2026</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>02.02.1991</GEBURTSDATUM>
+      <GESCHLECHT>männlich</GESCHLECHT>
+      <PARTEI_KURZ>Plos</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>21</WP>
+        <MDBWP_VON>27.05.2026</MDBWP_VON>
+        <MDBWP_BIS />
+        <WKR_NUMMER />
+        <WKR_NAME />
+        <WKR_LAND />
+        <LISTE>NW</LISTE>
+        <MANDATSART>Landesliste</MANDATSART>
+        <INSTITUTIONEN>
+          <INSTITUTION>
+            <INSART_LANG>Fraktion/Gruppe</INSART_LANG>
+            <INS_LANG>Fraktion der Sozialdemokratischen Partei Deutschlands</INS_LANG>
+            <MDBINS_VON>27.05.2026</MDBINS_VON>
+            <MDBINS_BIS>01.10.2026</MDBINS_BIS>
+            <FKT_LANG />
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+          <INSTITUTION>
+            <INSART_LANG>Fraktion/Gruppe</INSART_LANG>
+            <INS_LANG>Fraktionslos</INS_LANG>
+            <MDBINS_VON>02.10.2026</MDBINS_VON>
+            <MDBINS_BIS />
+            <FKT_LANG />
+            <FKTINS_VON />
+            <FKTINS_BIS />
+          </INSTITUTION>
+        </INSTITUTIONEN>
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+  <MDB>
+    <ID>11005400</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Aeikens</NACHNAME>
+        <VORNAME>Anna</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL />
+        <AKAD_TITEL />
+        <HISTORIE_VON>25.03.2025</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>01.01.1998</GEBURTSDATUM>
+      <GESCHLECHT>weiblich</GESCHLECHT>
+      <PARTEI_KURZ>CDU</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>21</WP>
+        <MDBWP_VON>25.03.2025</MDBWP_VON>
+        <MDBWP_BIS>26.05.2026</MDBWP_BIS>
+        <WKR_NUMMER>27</WKR_NUMMER>
+        <WKR_NAME>Oldenburg – Ammerland</WKR_NAME>
+        <WKR_LAND>NI</WKR_LAND>
+        <LISTE>NI</LISTE>
+        <MANDATSART>Direktwahl</MANDATSART>
+        <INSTITUTIONEN />
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+  <MDB>
+    <ID>11000001</ID>
+    <NAMEN>
+      <NAME>
+        <NACHNAME>Abelein</NACHNAME>
+        <VORNAME>Manfred</VORNAME>
+        <ORTSZUSATZ />
+        <ADEL />
+        <PRAEFIX />
+        <ANREDE_TITEL>Dr.</ANREDE_TITEL>
+        <AKAD_TITEL>Prof. Dr.</AKAD_TITEL>
+        <HISTORIE_VON>19.10.1965</HISTORIE_VON>
+        <HISTORIE_BIS />
+      </NAME>
+    </NAMEN>
+    <BIOGRAFISCHE_ANGABEN>
+      <GEBURTSDATUM>20.10.1930</GEBURTSDATUM>
+      <GESCHLECHT>männlich</GESCHLECHT>
+      <PARTEI_KURZ>CDU</PARTEI_KURZ>
+    </BIOGRAFISCHE_ANGABEN>
+    <WAHLPERIODEN>
+      <WAHLPERIODE>
+        <WP>5</WP>
+        <MDBWP_VON>19.10.1965</MDBWP_VON>
+        <MDBWP_BIS />
+        <WKR_NUMMER>174</WKR_NUMMER>
+        <WKR_NAME>Schwäbisch Gmünd</WKR_NAME>
+        <WKR_LAND>BWG</WKR_LAND>
+        <LISTE />
+        <MANDATSART>Direktwahl</MANDATSART>
+        <INSTITUTIONEN />
+      </WAHLPERIODE>
+    </WAHLPERIODEN>
+  </MDB>
+</DOCUMENT>

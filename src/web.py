@@ -269,7 +269,7 @@ class WebClient:
         user_agent (str): User-Agent header of all requests.
         min_interval_s (float): Minimum time between two requests to the same host.
         host_intervals (dict[str, float]): Longer or shorter intervals for
-            single hosts, keyed by host name (e.g. ``www.abgeordnetenwatch.de``).
+            single hosts, keyed by host name (e.g. ``wikimedia.org``).
         timeout_s (float): Timeout per request.
         transport (Optional[httpx.BaseTransport]): Transport for tests.
         sleep (Callable[[float], None]): Wait function; replaceable in tests.

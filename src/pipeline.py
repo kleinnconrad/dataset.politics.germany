@@ -9,6 +9,10 @@ collector runs in isolation: a failure is logged and recorded in
 ``state/collectors.json`` and the run log, and the other collectors continue.
 The data that a failing collector has already emitted stays written.
 
+Entries of collectors that were removed (RETIRED_COLLECTORS) are deleted
+from ``state/collectors.json`` at the start of a run, so that the file
+lists only collectors that still run.
+
 The run has a deadline (RUN_DEADLINE_MINUTES): the collectors start no new
 work after it, and a collector that has not started by then is skipped, so
 that the workflow commits the data before its timeout. Collectors with
@@ -34,10 +38,10 @@ from typing import Any, Optional
 
 from annotation import GeminiAnnotator
 from collectors.base import Collector, CollectorSkipped, RunContext, utc_now
+from collectors.bundestag_members import PoliticiansCollector
 from collectors.bundestag_votes import BundestagVotesCollector
 from collectors.feeds import FeedsCollector
 from collectors.pageviews import PageviewsCollector
-from collectors.parliament import PoliticiansCollector
 from collectors.polls import PollsCollector
 from collectors.procedures import ProceduresCollector
 from settings import Settings
@@ -54,9 +58,11 @@ OPT_IN_COLLECTORS: frozenset[str] = frozenset()
 # Collectors of a backfill run: all except the feeds, whose items are not available for the past, and the
 # opt-in collectors
 BACKFILL_COLLECTORS = tuple(name for name in COLLECTOR_ORDER if name != "feeds" and name not in OPT_IN_COLLECTORS)
-# Request intervals per host: abgeordnetenwatch allows 30 requests per minute;
-# the Wikimedia REST API allows far more than the default of one per second.
-HOST_INTERVALS = {"www.abgeordnetenwatch.de": 2.1, "wikimedia.org": 0.1}
+# Collectors that were removed; their entries are deleted from state/collectors.json.
+# roll_call_votes read the abgeordnetenwatch API until 2026-11-24 (replaced by bundestag_votes).
+RETIRED_COLLECTORS: frozenset[str] = frozenset({"roll_call_votes"})
+# Request intervals per host: the Wikimedia REST API allows far more than the default of one per second.
+HOST_INTERVALS = {"wikimedia.org": 0.1}
 # Outcomes that make the run exit with code 1
 FAILED_STATUSES = frozenset({"failed", "skipped"})
 
@@ -161,6 +167,11 @@ def run_pipeline(
     own_client = web is None
     client = web or WebClient(host_intervals=dict(HOST_INTERVALS))
     states = CollectorStates.load(settings.state_dir)
+    removed = states.remove(RETIRED_COLLECTORS)
+    if removed:
+        logger.info("Removed the entries of retired collectors from collectors.json: %s", ", ".join(removed))
+        if not dry_run:
+            states.save()
     ctx = RunContext(settings, client, started, dry_run=dry_run, clock=clock, backfill=backfill)
     mode = "dry-run" if dry_run else ("backfill" if backfill else "normal")
     summary = RunSummary(started=started, mode=mode)
