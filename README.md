@@ -126,29 +126,29 @@ The table lists the variables that carry content and the dataset (table) that st
 
 ## Dataset Overview
 <!-- DATASET_OVERVIEW_START -->
-**Last updated:** 2026-12-07 14:51 UTC
+**Last updated:** 2026-12-08 11:57 UTC
 
 | Dataset | Records | Items | Files | Observed | Content |
 |---|---|---|---|---|---|
-| `polls` | 4,030 | 4,030 | 15 | 2026-10-19 to 2026-12-07 | One published opinion poll (Sonntagsfrage). |
+| `polls` | 4,032 | 4,032 | 16 | 2026-10-19 to 2026-12-08 | One published opinion poll (Sonntagsfrage). |
 | `wikipedia_pageviews` | 7,550 | 7,550 | 8 | 2026-10-19 to 2026-12-07 | Daily views of the German Wikipedia article of a party or politician. |
-| `news_items` | 41,772 | 41,751 | 15 | 2026-10-20 to 2026-12-07 | Metadata of one news article. The text is not stored. |
-| `press_releases` | 1,856 | 1,849 | 15 | 2026-10-20 to 2026-12-07 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 6,233 | 6,233 | 15 | 2026-10-20 to 2026-12-07 | Gemini labels of one news article or press release. |
+| `news_items` | 43,138 | 43,114 | 16 | 2026-10-20 to 2026-12-08 | Metadata of one news article. The text is not stored. |
+| `press_releases` | 1,912 | 1,905 | 16 | 2026-10-20 to 2026-12-08 | Metadata of one press release. The text is not stored. |
+| `text_annotations` | 6,630 | 6,630 | 16 | 2026-10-20 to 2026-12-08 | Gemini labels of one news article or press release. |
 | `roll_call_votes` | 258 | 258 | 5 | 2026-10-19 to 2026-12-01 | One roll-call vote (namentliche Abstimmung) in the Bundestag. |
 | `mp_votes` | 179,607 | 179,607 | 5 | 2026-10-19 to 2026-12-01 | The vote of one member in one roll-call vote. |
-| `parliamentary_procedures` | 22,197 | 21,045 | 15 | 2026-10-19 to 2026-12-07 | One parliamentary procedure (Vorgang) in the DIP, recorded when it appears or changes. |
+| `parliamentary_procedures` | 22,322 | 21,145 | 16 | 2026-10-19 to 2026-12-08 | One parliamentary procedure (Vorgang) in the DIP, recorded when it appears or changes. |
 | `politicians` | 3,379 | 3,254 | 6 | 2026-10-19 to 2026-12-07 | A politician with a current mandate, recorded when the entry appears or changes. |
 
 **Runs**
 
-- **Latest run:** 2026-12-07 14:34 UTC (normal)
+- **Latest run:** 2026-12-08 11:47 UTC (normal)
   - `bundestag_votes`: ok
-  - `feeds`: ok (news_items 2,153, press_releases 66, text_annotations 398)
-  - `parliamentary_procedures`: ok (parliamentary_procedures 15)
-  - `politicians`: ok (politicians 630)
+  - `feeds`: ok (news_items 1,366, press_releases 56, text_annotations 397)
+  - `parliamentary_procedures`: ok (parliamentary_procedures 125)
+  - `politicians`: not_due
   - `polls`: ok (polls 2)
-  - `wikipedia_pageviews`: ok (wikipedia_pageviews 640)
+  - `wikipedia_pageviews`: not_due
 
 **Sources**
 
@@ -160,46 +160,46 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
-| Augsburger Allgemeine | regional daily | active | 1,402 | 828 | 7.8% (110) | 0.0% (0) | 2026-12-07 |
-| Berliner Zeitung | regional daily | active | 700 | 452 | 15.4% (108) | 15.4% (108) | 2026-12-07 |
-| Bild | tabloid | active | 2,374 | 1,429 | 4.9% (117) | 4.9% (117) | 2026-12-07 |
-| BR24 | public broadcaster regional | active | 631 | 448 | 19.2% (121) | 0.0% (0) | 2026-12-07 |
-| buten un binnen | public broadcaster regional | active | 100 | 65 | 83.0% (83) | 0.0% (0) | 2026-12-07 |
-| Der Spiegel | weekly magazine | active | 1,255 | 718 | 8.8% (111) | 0.0% (0) | 2026-12-07 |
-| Der Tagesspiegel | national daily | active | 1,840 | 1,093 | 6.1% (113) | 0.0% (0) | 2026-12-07 |
-| Deutschlandfunk | public broadcaster national | active | 160 | 84 | 68.1% (109) | 68.1% (109) | 2026-12-07 |
-| Die Welt | national daily | active | 3,233 | 1,969 | 4.0% (130) | 3.1% (101) | 2026-12-07 |
-| Focus Online | weekly magazine | active | 1,617 | 949 | 7.2% (117) | 7.0% (113) | 2026-12-07 |
-| Freie Presse | regional daily | active | 263 | 167 | 39.2% (103) | 0.0% (0) | 2026-12-07 |
-| Hamburger Abendblatt | regional daily | active | 1,658 | 974 | 5.7% (95) | 3.4% (56) | 2026-12-07 |
-| Handelsblatt | business | active | 1,158 | 705 | 9.9% (115) | 9.8% (114) | 2026-12-07 |
-| hessenschau.de | public broadcaster regional | active | 188 | 132 | 51.1% (96) | 0.0% (0) | 2026-12-07 |
-| Lausitzer Rundschau | regional daily | active | 693 | 417 | 15.4% (107) | 0.0% (0) | 2026-12-07 |
-| MDR | public broadcaster regional | active | 747 | 489 | 15.4% (115) | 0.0% (0) | 2026-12-07 |
-| n-tv.de | online only | active | 1,902 | 1,109 | 6.3% (119) | 6.3% (119) | 2026-12-07 |
-| NDR | public broadcaster regional | active | 271 | 166 | 42.4% (115) | 0.0% (0) | 2026-12-07 |
-| Neue Osnabrücker Zeitung | regional daily | active | 4,072 | 2,466 | 3.0% (122) | 0.0% (0) | 2026-12-07 |
-| Nordkurier | regional daily | active | 1,179 | 694 | 8.9% (105) | 8.9% (105) | 2026-12-07 |
-| Nürnberger Nachrichten | regional daily | active | 470 | 284 | 23.4% (110) | 0.0% (0) | 2026-12-07 |
-| rbb24 | public broadcaster regional | active | 207 | 123 | 50.7% (105) | 0.0% (0) | 2026-12-07 |
-| Rheinische Post | regional daily | active | 1,384 | 848 | 7.9% (110) | 0.0% (0) | 2026-12-07 |
-| Saarbrücker Zeitung | regional daily | active | 232 | 144 | 45.3% (105) | 45.3% (105) | 2026-12-07 |
-| shz.de | regional daily | active | 1,502 | 918 | 7.5% (113) | 0.0% (0) | 2026-12-07 |
-| Stuttgarter Zeitung | regional daily | active | 843 | 506 | 13.0% (110) | 0.0% (0) | 2026-12-07 |
-| SWR Aktuell | public broadcaster regional | active | 195 | 102 | 55.9% (109) | 0.0% (0) | 2026-12-07 |
-| Süddeutsche Zeitung | national daily | active | 353 | 223 | 32.9% (116) | 0.0% (0) | 2026-12-07 |
-| Südkurier | regional daily | active | 802 | 483 | 13.6% (109) | 0.0% (0) | 2026-12-07 |
-| t-online | online only | active | 1,058 | 643 | 10.7% (113) | 0.0% (0) | 2026-12-07 |
-| tagesschau.de | public broadcaster national | active | 943 | 578 | 12.1% (114) | 0.0% (0) | 2026-12-07 |
-| taz | national daily | active | 852 | 507 | 13.3% (113) | 0.0% (0) | 2026-12-07 |
-| Thüringer Allgemeine | regional daily | active | 1,318 | 749 | 7.4% (97) | 3.1% (41) | 2026-12-07 |
-| Trierischer Volksfreund | regional daily | active | 343 | 205 | 30.0% (103) | 30.0% (103) | 2026-12-07 |
-| Volksstimme | regional daily | active | 1,732 | 1,081 | 6.0% (104) | 0.0% (0) | 2026-12-07 |
-| WAZ | regional daily | active | 1,163 | 684 | 8.6% (100) | 3.4% (39) | 2026-12-07 |
-| WDR | public broadcaster regional | active | 425 | 245 | 26.1% (111) | 0.0% (0) | 2026-12-07 |
-| Weser-Kurier | regional daily | active | 277 | 167 | 39.0% (108) | 0.0% (0) | 2026-12-07 |
-| Wiesbadener Kurier | regional daily | active | 1,229 | 707 | 8.8% (108) | 0.0% (0) | 2026-12-07 |
-| ZDFheute | public broadcaster national | active | 1,001 | 592 | 11.7% (117) | 8.5% (85) | 2026-12-07 |
+| Augsburger Allgemeine | regional daily | active | 1,458 | 884 | 8.2% (119) | 0.0% (0) | 2026-12-08 |
+| Berliner Zeitung | regional daily | active | 711 | 463 | 16.5% (117) | 16.5% (117) | 2026-12-08 |
+| Bild | tabloid | active | 2,437 | 1,492 | 5.2% (126) | 5.2% (126) | 2026-12-08 |
+| BR24 | public broadcaster regional | active | 654 | 471 | 20.0% (131) | 0.0% (0) | 2026-12-08 |
+| buten un binnen | public broadcaster regional | active | 104 | 69 | 83.7% (87) | 0.0% (0) | 2026-12-08 |
+| Der Spiegel | weekly magazine | active | 1,295 | 758 | 9.3% (120) | 0.0% (0) | 2026-12-08 |
+| Der Tagesspiegel | national daily | active | 1,881 | 1,134 | 6.5% (122) | 0.0% (0) | 2026-12-08 |
+| Deutschlandfunk | public broadcaster national | active | 165 | 89 | 69.1% (114) | 69.1% (114) | 2026-12-08 |
+| Die Welt | national daily | active | 3,367 | 2,103 | 4.1% (139) | 3.2% (109) | 2026-12-08 |
+| Focus Online | weekly magazine | active | 1,658 | 990 | 7.6% (126) | 7.4% (122) | 2026-12-08 |
+| Freie Presse | regional daily | active | 272 | 176 | 41.2% (112) | 0.0% (0) | 2026-12-08 |
+| Hamburger Abendblatt | regional daily | active | 1,690 | 1,006 | 6.0% (102) | 3.6% (61) | 2026-12-08 |
+| Handelsblatt | business | active | 1,207 | 754 | 10.3% (124) | 10.1% (122) | 2026-12-08 |
+| hessenschau.de | public broadcaster regional | active | 191 | 135 | 51.8% (99) | 0.0% (0) | 2026-12-07 |
+| Lausitzer Rundschau | regional daily | active | 725 | 449 | 16.0% (116) | 0.0% (0) | 2026-12-08 |
+| MDR | public broadcaster regional | active | 775 | 517 | 16.0% (124) | 0.0% (0) | 2026-12-08 |
+| n-tv.de | online only | active | 1,958 | 1,165 | 6.5% (128) | 6.5% (127) | 2026-12-08 |
+| NDR | public broadcaster regional | active | 294 | 189 | 43.2% (127) | 0.0% (0) | 2026-12-08 |
+| Neue Osnabrücker Zeitung | regional daily | active | 4,181 | 2,575 | 3.1% (131) | 0.0% (0) | 2026-12-08 |
+| Nordkurier | regional daily | active | 1,220 | 735 | 9.3% (114) | 9.3% (114) | 2026-12-08 |
+| Nürnberger Nachrichten | regional daily | active | 489 | 303 | 24.3% (119) | 0.0% (0) | 2026-12-08 |
+| rbb24 | public broadcaster regional | active | 211 | 127 | 51.7% (109) | 0.0% (0) | 2026-12-08 |
+| Rheinische Post | regional daily | active | 1,431 | 895 | 8.3% (119) | 0.0% (0) | 2026-12-08 |
+| Saarbrücker Zeitung | regional daily | active | 247 | 159 | 46.2% (114) | 42.9% (106) | 2026-12-08 |
+| shz.de | regional daily | active | 1,545 | 961 | 7.9% (122) | 0.0% (0) | 2026-12-08 |
+| Stuttgarter Zeitung | regional daily | active | 882 | 545 | 13.5% (119) | 0.0% (0) | 2026-12-08 |
+| SWR Aktuell | public broadcaster regional | active | 206 | 113 | 57.3% (118) | 0.0% (0) | 2026-12-08 |
+| Süddeutsche Zeitung | national daily | active | 374 | 244 | 33.4% (125) | 0.0% (0) | 2026-12-08 |
+| Südkurier | regional daily | active | 829 | 510 | 14.2% (118) | 0.0% (0) | 2026-12-08 |
+| t-online | online only | active | 1,098 | 683 | 11.1% (122) | 0.0% (0) | 2026-12-08 |
+| tagesschau.de | public broadcaster national | active | 959 | 594 | 12.9% (124) | 0.0% (0) | 2026-12-08 |
+| taz | national daily | active | 884 | 539 | 13.8% (122) | 0.0% (0) | 2026-12-08 |
+| Thüringer Allgemeine | regional daily | active | 1,347 | 778 | 7.8% (105) | 3.4% (46) | 2026-12-08 |
+| Trierischer Volksfreund | regional daily | active | 360 | 222 | 31.1% (112) | 31.1% (112) | 2026-12-08 |
+| Volksstimme | regional daily | active | 1,813 | 1,162 | 6.2% (113) | 0.0% (0) | 2026-12-08 |
+| WAZ | regional daily | active | 1,189 | 710 | 9.2% (109) | 3.7% (44) | 2026-12-08 |
+| WDR | public broadcaster regional | active | 439 | 259 | 27.6% (121) | 0.0% (0) | 2026-12-08 |
+| Weser-Kurier | regional daily | active | 289 | 179 | 40.5% (117) | 0.0% (0) | 2026-12-08 |
+| Wiesbadener Kurier | regional daily | active | 1,266 | 744 | 9.2% (117) | 0.0% (0) | 2026-12-08 |
+| ZDFheute | public broadcaster national | active | 1,037 | 628 | 12.2% (127) | 8.6% (89) | 2026-12-08 |
 
 </details>
 
@@ -208,56 +208,56 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
-| AfD | party | active | 28 | 16 | 100.0% (28) | 100.0% (28) | 2026-12-04 |
-| AfD-Fraktion im Bundestag | parliamentary group | active | 123 | 78 | 100.0% (123) | 100.0% (123) | 2026-12-07 |
-| Bayerische Staatsregierung | state government | active | 507 | 298 | 100.0% (507) | 90.1% (457) | 2026-12-07 |
-| Bundeskanzleramt | federal government | active | 61 | 47 | 100.0% (61) | 100.0% (61) | 2026-12-03 |
-| Bundesministerium der Justiz und für Verbraucherschutz | federal ministry | active | 11 | 5 | 100.0% (11) | 100.0% (11) | 2026-11-24 |
-| Bundesministerium der Verteidigung | federal ministry | active | 58 | 42 | 100.0% (58) | 0.0% (0) | 2026-12-07 |
+| AfD | party | active | 29 | 17 | 100.0% (29) | 100.0% (29) | 2026-12-07 |
+| AfD-Fraktion im Bundestag | parliamentary group | active | 124 | 79 | 100.0% (124) | 100.0% (124) | 2026-12-07 |
+| Bayerische Staatsregierung | state government | active | 516 | 307 | 100.0% (516) | 90.3% (466) | 2026-12-08 |
+| Bundeskanzleramt | federal government | active | 64 | 50 | 100.0% (64) | 100.0% (64) | 2026-12-07 |
+| Bundesministerium der Justiz und für Verbraucherschutz | federal ministry | active | 13 | 7 | 100.0% (13) | 92.3% (12) | 2026-12-08 |
+| Bundesministerium der Verteidigung | federal ministry | active | 62 | 46 | 100.0% (62) | 0.0% (0) | 2026-12-07 |
 | Bundesministerium des Innern | federal ministry | active | 9 | 6 | 100.0% (9) | 88.9% (8) | 2026-11-26 |
 | Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend | federal ministry | active | 54 | 42 | 100.0% (54) | 100.0% (54) | 2026-12-03 |
 | Bundesministerium für Digitales und Staatsmodernisierung | federal ministry | active | 12 | 6 | 100.0% (12) | 100.0% (12) | 2026-11-20 |
 | Bundesministerium für Gesundheit | federal ministry | active | 8 | 7 | 100.0% (8) | 100.0% (8) | 2026-12-03 |
-| Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit | federal ministry | active | 32 | 21 | 100.0% (32) | 0.0% (0) | 2026-12-04 |
-| Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung | federal ministry | active | 12 | 9 | 100.0% (12) | 100.0% (12) | 2026-12-04 |
+| Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit | federal ministry | active | 33 | 22 | 100.0% (33) | 0.0% (0) | 2026-12-08 |
+| Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung | federal ministry | active | 13 | 10 | 100.0% (13) | 100.0% (13) | 2026-12-07 |
 | Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen | federal ministry | active | 4 | 4 | 100.0% (4) | 100.0% (4) | 2026-12-04 |
 | Bundesrat | bundesrat | active | 7 | 7 | 100.0% (7) | 0.0% (0) | 2026-11-11 |
-| Bundesregierung | federal government | active | 153 | 102 | 100.0% (153) | 100.0% (153) | 2026-12-04 |
-| Bündnis 90/Die Grünen Bundestagsfraktion | parliamentary group | active | 28 | 19 | 100.0% (28) | 100.0% (28) | 2026-12-07 |
+| Bundesregierung | federal government | active | 157 | 106 | 100.0% (157) | 100.0% (157) | 2026-12-07 |
+| Bündnis 90/Die Grünen Bundestagsfraktion | parliamentary group | active | 31 | 22 | 100.0% (31) | 100.0% (31) | 2026-12-07 |
 | Bündnis Sahra Wagenknecht | party | removed | 1 | 0 | 100.0% (1) | 100.0% (1) | 2026-10-20 |
 | CDU | party | active | 32 | 21 | 100.0% (32) | 100.0% (32) | 2026-12-04 |
 | CSU | party | active | 2 | 1 | 100.0% (2) | 100.0% (2) | 2026-11-30 |
-| Deutscher Bundestag | bundestag | active | 372 | 224 | 100.0% (372) | 100.0% (372) | 2026-12-07 |
+| Deutscher Bundestag | bundestag | active | 391 | 243 | 100.0% (391) | 100.0% (391) | 2026-12-08 |
 | Die Linke | party | active | 32 | 22 | 100.0% (32) | 100.0% (32) | 2026-12-06 |
-| FDP | party | active | 102 | 62 | 100.0% (102) | 100.0% (102) | 2026-12-07 |
-| Fraktion Die Linke im Bundestag | parliamentary group | active | 119 | 69 | 100.0% (119) | 99.2% (118) | 2026-12-07 |
-| Niedersächsische Landesregierung | state government | active | 41 | 23 | 100.0% (41) | 95.1% (39) | 2026-12-07 |
+| FDP | party | active | 104 | 64 | 100.0% (104) | 100.0% (104) | 2026-12-08 |
+| Fraktion Die Linke im Bundestag | parliamentary group | active | 122 | 72 | 100.0% (122) | 99.2% (121) | 2026-12-08 |
+| Niedersächsische Landesregierung | state government | active | 42 | 24 | 100.0% (42) | 95.2% (40) | 2026-12-08 |
 | Saarländische Landesregierung | state government | removed | 0 | 0 | 0.0% (0) | 0.0% (0) | none |
 | Senatskanzlei Berlin | state government | active | 12 | 6 | 100.0% (12) | 75.0% (9) | 2026-11-24 |
-| SPD | party | active | 2 | 2 | 100.0% (2) | 50.0% (1) | 2026-12-04 |
-| SPD-Bundestagsfraktion | parliamentary group | active | 34 | 29 | 100.0% (34) | 100.0% (34) | 2026-12-05 |
+| SPD | party | active | 3 | 3 | 100.0% (3) | 66.7% (2) | 2026-12-08 |
+| SPD-Bundestagsfraktion | parliamentary group | active | 35 | 30 | 100.0% (35) | 100.0% (35) | 2026-12-08 |
 
 </details>
 
 **Annotations**
 
-- **Annotated items:** 6,242 of 43,628 (14.3%)
-- **Text seen by the model:** title_only 22,129, title_teaser 18,483, lead_text 3,016
+- **Annotated items:** 6,642 of 45,050 (14.7%)
+- **Text seen by the model:** title_only 22,774, title_teaser 19,116, lead_text 3,160
 
-**Main topics of political items, last 30 days** (3,464 items)
+**Main topics of political items, last 30 days** (3,819 items)
 
 | Topic | Items | Share |
 |---|---|---|
-| Government operations | 669 | 19.3% |
-| Macroeconomics | 416 | 12.0% |
-| International affairs | 344 | 9.9% |
-| Law and crime | 304 | 8.8% |
-| Defense | 271 | 7.8% |
-| Civil rights and liberties | 197 | 5.7% |
-| Health | 169 | 4.9% |
-| Education | 147 | 4.2% |
-| Social welfare | 142 | 4.1% |
-| Culture | 135 | 3.9% |
+| Government operations | 810 | 21.2% |
+| Macroeconomics | 439 | 11.5% |
+| International affairs | 363 | 9.5% |
+| Law and crime | 320 | 8.4% |
+| Defense | 290 | 7.6% |
+| Civil rights and liberties | 237 | 6.2% |
+| Health | 180 | 4.7% |
+| Social welfare | 164 | 4.3% |
+| Education | 157 | 4.1% |
+| Culture | 146 | 3.8% |
 
 **Fields** (Filled: records with a value that is not null and not empty)
 
@@ -266,27 +266,27 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (4,030) | 4,030 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (4,030) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (4,030) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (4,030) | 3 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (4,030) | 16 |
-| `source_id` | Id of the source (API, outlet or press source). | 100.0% (4,030) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (4,030) | 1 |
-| `license` | License or terms of the source. | 100.0% (4,030) | 1 |
-| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (4,030) | 17 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (4,030) | 2 |
-| `poll_id` | Id of the poll at DAWUM. | 100.0% (4,030) | 4,030 |
-| `parliament` | Parliament the poll asks about. | 100.0% (4,030) | 3 |
-| `institute` | Polling institute. | 100.0% (4,030) | 22 |
-| `tasker` | Client that commissioned the poll. | 100.0% (4,030) | 119 |
-| `method` | Survey method. | 100.0% (4,030) | 6 |
-| `fieldwork_start` | First day of the fieldwork. | 100.0% (4,030) | 2,192 |
-| `fieldwork_end` | Last day of the fieldwork. | 100.0% (4,030) | 2,237 |
-| `published_date` | Publication date of the poll. | 100.0% (4,030) | 2,463 |
-| `sample_size` | Number of respondents. | 100.0% (4,030) | 1,063 |
-| `results` | Vote intention in percent by party code, without the others. | 100.0% (4,030) | 26 |
-| `others_share` | Share of all other parties in percent. | 100.0% (4,030) | 64 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (4,032) | 4,032 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (4,032) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (4,032) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (4,032) | 3 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (4,032) | 17 |
+| `source_id` | Id of the source (API, outlet or press source). | 100.0% (4,032) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (4,032) | 1 |
+| `license` | License or terms of the source. | 100.0% (4,032) | 1 |
+| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (4,032) | 17 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (4,032) | 2 |
+| `poll_id` | Id of the poll at DAWUM. | 100.0% (4,032) | 4,032 |
+| `parliament` | Parliament the poll asks about. | 100.0% (4,032) | 3 |
+| `institute` | Polling institute. | 100.0% (4,032) | 22 |
+| `tasker` | Client that commissioned the poll. | 100.0% (4,032) | 119 |
+| `method` | Survey method. | 100.0% (4,032) | 6 |
+| `fieldwork_start` | First day of the fieldwork. | 100.0% (4,032) | 2,193 |
+| `fieldwork_end` | Last day of the fieldwork. | 100.0% (4,032) | 2,238 |
+| `published_date` | Publication date of the poll. | 100.0% (4,032) | 2,464 |
+| `sample_size` | Number of respondents. | 100.0% (4,032) | 1,063 |
+| `results` | Vote intention in percent by party code, without the others. | 100.0% (4,032) | 26 |
+| `others_share` | Share of all other parties in percent. | 100.0% (4,032) | 64 |
 
 </details>
 
@@ -318,36 +318,36 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (41,772) | 41,751 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (41,772) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (41,772) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (41,772) | 3 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (41,772) | 1,066 |
-| `source_id` | Id of the source (API, outlet or press source). | 100.0% (41,772) | 40 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (41,772) | 41,751 |
-| `license` | License or terms of the source. | 100.0% (41,772) | 1 |
-| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (41,772) | 17 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (41,772) | 1 |
-| `outlet_id` | Id of the outlet. | 100.0% (41,772) | 40 |
-| `outlet_type` | Type of the outlet. | 100.0% (41,772) | 8 |
-| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (41,772) | 20 |
-| `home_state` | State of a regional outlet; null for national outlets. | 57.5% (24,026) | 16 |
-| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (41,772) | 2 |
-| `url` | URL of the article. | 100.0% (41,772) | 41,751 |
-| `canonical_url` | Canonical URL declared by the article page. | 3.7% (1,528) | 1,522 |
-| `title` | Title of the article. | 100.0% (41,772) | 34,979 |
-| `published_at` | Publication time (UTC). | 100.0% (41,762) | 34,353 |
-| `updated_at` | Last modification time from the article page (UTC). | 3.1% (1,285) | 1,162 |
-| `section` | Section of the outlet, from the page, the feed or the URL path. | 34.2% (14,276) | 882 |
-| `feed_categories` | Categories of the item in the feed. | 33.6% (14,043) | 4,092 |
-| `keywords` | Keywords from the article page or the news sitemap. | 27.8% (11,601) | 15,039 |
-| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or OpinionNewsArticle. | 3.2% (1,327) | 3 |
-| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP). Null without page data. | 3.2% (1,327) | 2 |
-| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 3.2% (1,327) | 9 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (43,138) | 43,114 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (43,138) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (43,138) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (43,138) | 3 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (43,138) | 1,149 |
+| `source_id` | Id of the source (API, outlet or press source). | 100.0% (43,138) | 40 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (43,138) | 43,114 |
+| `license` | License or terms of the source. | 100.0% (43,138) | 1 |
+| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (43,138) | 17 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (43,138) | 1 |
+| `outlet_id` | Id of the outlet. | 100.0% (43,138) | 40 |
+| `outlet_type` | Type of the outlet. | 100.0% (43,138) | 8 |
+| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (43,138) | 20 |
+| `home_state` | State of a regional outlet; null for national outlets. | 57.5% (24,818) | 16 |
+| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (43,138) | 2 |
+| `url` | URL of the article. | 100.0% (43,138) | 43,114 |
+| `canonical_url` | Canonical URL declared by the article page. | 3.8% (1,645) | 1,636 |
+| `title` | Title of the article. | 100.0% (43,138) | 36,047 |
+| `published_at` | Publication time (UTC). | 100.0% (43,128) | 35,418 |
+| `updated_at` | Last modification time from the article page (UTC). | 3.2% (1,388) | 1,252 |
+| `section` | Section of the outlet, from the page, the feed or the URL path. | 34.4% (14,823) | 905 |
+| `feed_categories` | Categories of the item in the feed. | 33.8% (14,567) | 4,188 |
+| `keywords` | Keywords from the article page or the news sitemap. | 27.6% (11,920) | 15,272 |
+| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or OpinionNewsArticle. | 3.3% (1,433) | 3 |
+| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP). Null without page data. | 3.3% (1,433) | 2 |
+| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 3.3% (1,433) | 9 |
 | `word_count` | Word count from the article page. Null if not given. | 0.0% (0) | 0 |
-| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 2.3% (966) | 2 |
-| `has_video` | True if the article page embeds a video. Null without page data. | 3.7% (1,534) | 2 |
-| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (41,772) | 3 |
+| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 2.4% (1,051) | 2 |
+| `has_video` | True if the article page embeds a video. Null without page data. | 3.8% (1,654) | 2 |
+| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (43,138) | 3 |
 
 </details>
 
@@ -356,25 +356,25 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,856) | 1,849 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,856) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (1,856) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,856) | 3 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,856) | 1,603 |
-| `source_id` | Id of the source (API, outlet or press source). | 100.0% (1,856) | 27 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,856) | 1,849 |
-| `license` | License or terms of the source. | 100.0% (1,856) | 1 |
-| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (1,856) | 4 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,856) | 1 |
-| `press_source_id` | Id of the press source. | 100.0% (1,856) | 27 |
-| `actor_type` | Type of the issuing actor. | 100.0% (1,856) | 7 |
-| `party` | Party of a party or parliamentary group; null for other actors. | 27.1% (503) | 8 |
-| `url` | URL of the press release. | 100.0% (1,856) | 1,849 |
-| `canonical_url` | Canonical URL declared by the page. | 45.9% (852) | 846 |
-| `title` | Title of the press release. | 100.0% (1,856) | 1,747 |
-| `published_at` | Publication time (UTC). | 98.3% (1,824) | 1,322 |
-| `feed_categories` | Categories of the item in the feed. | 30.6% (568) | 178 |
-| `content_basis` | Text available for the annotation. | 100.0% (1,856) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,912) | 1,905 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,912) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (1,912) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,912) | 3 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,912) | 1,656 |
+| `source_id` | Id of the source (API, outlet or press source). | 100.0% (1,912) | 27 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,912) | 1,905 |
+| `license` | License or terms of the source. | 100.0% (1,912) | 1 |
+| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (1,912) | 4 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,912) | 1 |
+| `press_source_id` | Id of the press source. | 100.0% (1,912) | 27 |
+| `actor_type` | Type of the issuing actor. | 100.0% (1,912) | 7 |
+| `party` | Party of a party or parliamentary group; null for other actors. | 26.9% (515) | 8 |
+| `url` | URL of the press release. | 100.0% (1,912) | 1,905 |
+| `canonical_url` | Canonical URL declared by the page. | 45.8% (876) | 870 |
+| `title` | Title of the press release. | 100.0% (1,912) | 1,797 |
+| `published_at` | Publication time (UTC). | 98.3% (1,880) | 1,351 |
+| `feed_categories` | Categories of the item in the feed. | 30.8% (589) | 179 |
+| `content_basis` | Text available for the annotation. | 100.0% (1,912) | 3 |
 
 </details>
 
@@ -383,47 +383,47 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6,233) | 6,233 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6,233) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (6,233) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (6,233) | 3 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6,233) | 509 |
-| `source_id` | Id of the source (API, outlet or press source). | 100.0% (6,233) | 67 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6,233) | 6,223 |
-| `license` | License or terms of the source. | 100.0% (6,233) | 1 |
-| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (6,233) | 17 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (6,233) | 1 |
-| `item_dataset` | Dataset of the annotated item. | 100.0% (6,233) | 2 |
-| `item_id` | record_id of the annotated item. | 100.0% (6,233) | 6,223 |
-| `model` | Gemini model that produced the labels. | 100.0% (6,233) | 2 |
-| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (6,233) | 7 |
-| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (6,233) | 3 |
-| `is_political` | Whether the item is about politics. | 100.0% (6,233) | 2 |
-| `political_level` | Main political level of the item. | 100.0% (6,233) | 6 |
-| `states_concerned` | States the item is mainly about. | 33.9% (2,115) | 16 |
-| `cap_topic` | Main policy topic (Comparative Agendas Project). | 100.0% (6,233) | 22 |
-| `cap_topics_secondary` | Further policy topics. | 60.5% (3,772) | 22 |
-| `issue_detail` | Specific issue in a few words. | 90.1% (5,614) | 4,539 |
-| `article_type` | Form of the item. | 100.0% (6,233) | 8 |
-| `event_types` | Types of political events reported. | 73.3% (4,567) | 19 |
-| `event_status` | Stage of the main event. | 100.0% (6,233) | 4 |
-| `government_involved` | Whether a government or its members act or are addressed. | 100.0% (6,233) | 2 |
-| `mentioned_parties` | Parties the item refers to. | 39.8% (2,482) | 13 |
-| `party_roles` | Role of each mentioned party. | 39.8% (2,482) | 13 |
-| `party_tone` | Tone toward each mentioned party. | 39.8% (2,482) | 13 |
-| `quoted_parties` | Parties whose representatives are quoted. | 14.7% (919) | 11 |
-| `mentioned_politicians` | Ids of the named politicians that are in the entity registry, as in politicians: ids of the Bundestag, or abgeordnetenwatch ids in records written before the registry moved to the Bundestag. | 28.6% (1,785) | 452 |
-| `politician_tone` | Tone toward each resolved politician, by politician id. | 28.6% (1,785) | 452 |
-| `unresolved_person_count` | Number of named persons that are not in the entity registry. Their names are not stored. | 100.0% (6,233) | 9 |
-| `overall_tone` | Overall tone of the item. | 100.0% (6,233) | 4 |
-| `government_tone` | Tone toward the federal government. | 100.0% (6,233) | 5 |
-| `frame` | Dominant news frame (Semetko and Valkenburg). | 100.0% (6,233) | 6 |
-| `conflict_pairs` | Pairs of parties reported in dispute, each pair sorted. | 5.6% (349) | 38 |
-| `reports_poll` | Whether poll results are reported. | 100.0% (6,233) | 2 |
-| `poll_institute` | Polling institute of a reported poll. | 1.6% (100) | 49 |
-| `upcoming_events` | Future events with event_type and date (YYYY-MM-DD). | 9.6% (599) | 247 |
-| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (6,233) | 9 |
-| `populism_markers` | Populist rhetoric in a press release. | 4.4% (276) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6,630) | 6,630 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6,630) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (6,630) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (6,630) | 3 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6,630) | 537 |
+| `source_id` | Id of the source (API, outlet or press source). | 100.0% (6,630) | 67 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6,630) | 6,620 |
+| `license` | License or terms of the source. | 100.0% (6,630) | 1 |
+| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (6,630) | 17 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (6,630) | 1 |
+| `item_dataset` | Dataset of the annotated item. | 100.0% (6,630) | 2 |
+| `item_id` | record_id of the annotated item. | 100.0% (6,630) | 6,620 |
+| `model` | Gemini model that produced the labels. | 100.0% (6,630) | 2 |
+| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (6,630) | 7 |
+| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (6,630) | 3 |
+| `is_political` | Whether the item is about politics. | 100.0% (6,630) | 2 |
+| `political_level` | Main political level of the item. | 100.0% (6,630) | 6 |
+| `states_concerned` | States the item is mainly about. | 34.9% (2,317) | 16 |
+| `cap_topic` | Main policy topic (Comparative Agendas Project). | 100.0% (6,630) | 22 |
+| `cap_topics_secondary` | Further policy topics. | 59.9% (3,972) | 22 |
+| `issue_detail` | Specific issue in a few words. | 90.1% (5,972) | 4,752 |
+| `article_type` | Form of the item. | 100.0% (6,630) | 8 |
+| `event_types` | Types of political events reported. | 73.8% (4,890) | 19 |
+| `event_status` | Stage of the main event. | 100.0% (6,630) | 4 |
+| `government_involved` | Whether a government or its members act or are addressed. | 100.0% (6,630) | 2 |
+| `mentioned_parties` | Parties the item refers to. | 40.5% (2,684) | 13 |
+| `party_roles` | Role of each mentioned party. | 40.5% (2,684) | 13 |
+| `party_tone` | Tone toward each mentioned party. | 40.5% (2,684) | 13 |
+| `quoted_parties` | Parties whose representatives are quoted. | 14.4% (958) | 11 |
+| `mentioned_politicians` | Ids of the named politicians that are in the entity registry, as in politicians: ids of the Bundestag, or abgeordnetenwatch ids in records written before the registry moved to the Bundestag. | 27.8% (1,841) | 467 |
+| `politician_tone` | Tone toward each resolved politician, by politician id. | 27.8% (1,841) | 467 |
+| `unresolved_person_count` | Number of named persons that are not in the entity registry. Their names are not stored. | 100.0% (6,630) | 9 |
+| `overall_tone` | Overall tone of the item. | 100.0% (6,630) | 4 |
+| `government_tone` | Tone toward the federal government. | 100.0% (6,630) | 5 |
+| `frame` | Dominant news frame (Semetko and Valkenburg). | 100.0% (6,630) | 6 |
+| `conflict_pairs` | Pairs of parties reported in dispute, each pair sorted. | 5.7% (375) | 38 |
+| `reports_poll` | Whether poll results are reported. | 100.0% (6,630) | 2 |
+| `poll_institute` | Polling institute of a reported poll. | 1.6% (107) | 50 |
+| `upcoming_events` | Future events with event_type and date (YYYY-MM-DD). | 9.5% (632) | 252 |
+| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (6,630) | 9 |
+| `populism_markers` | Populist rhetoric in a press release. | 4.3% (282) | 3 |
 
 </details>
 
@@ -489,30 +489,30 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (22,197) | 21,045 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (22,197) | 6 |
-| `dataset` | Name of the dataset. | 100.0% (22,197) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (22,197) | 3 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (22,197) | 37 |
-| `source_id` | Id of the source (API, outlet or press source). | 100.0% (22,197) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (22,197) | 21,045 |
-| `license` | License or terms of the source. | 100.0% (22,197) | 1 |
-| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (22,197) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (22,197) | 1 |
-| `procedure_id` | Id of the procedure in the DIP. | 100.0% (22,197) | 21,045 |
-| `change` | new for the first observation, status_changed if the status changed, updated for other tracked changes. | 100.0% (22,197) | 3 |
-| `procedure_type` | Type of the procedure, e.g. Gesetzgebung, Antrag, Kleine Anfrage. | 100.0% (22,197) | 43 |
-| `electoral_period` | Electoral period of the Bundestag. | 100.0% (22,197) | 1 |
-| `title` | Title of the procedure. | 100.0% (22,197) | 20,852 |
-| `initiators` | Initiators, e.g. Bundesregierung, Bundesrat or a parliamentary group. | 42.1% (9,353) | 86 |
-| `subject_areas` | Subject areas (Sachgebiete) of the DIP. | 28.1% (6,234) | 28 |
-| `descriptors` | Subject descriptors of the DIP thesaurus. | 87.8% (19,494) | 8,067 |
-| `consent_required` | Whether the consent of the Bundesrat is required, from the latest statement of the DIP (bill, Bundestag decision or promulgation); null if not stated. | 2.8% (623) | 2 |
-| `status` | Current status (Beratungsstand). | 84.1% (18,676) | 26 |
-| `previous_status` | Status at the previous observation; null for new procedures. | 4.9% (1,082) | 15 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (22,322) | 21,145 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (22,322) | 6 |
+| `dataset` | Name of the dataset. | 100.0% (22,322) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (22,322) | 3 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (22,322) | 38 |
+| `source_id` | Id of the source (API, outlet or press source). | 100.0% (22,322) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (22,322) | 21,145 |
+| `license` | License or terms of the source. | 100.0% (22,322) | 1 |
+| `jurisdiction` | DE for the federal level, ISO 3166-2 code for a state. | 100.0% (22,322) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (22,322) | 1 |
+| `procedure_id` | Id of the procedure in the DIP. | 100.0% (22,322) | 21,145 |
+| `change` | new for the first observation, status_changed if the status changed, updated for other tracked changes. | 100.0% (22,322) | 3 |
+| `procedure_type` | Type of the procedure, e.g. Gesetzgebung, Antrag, Kleine Anfrage. | 100.0% (22,322) | 43 |
+| `electoral_period` | Electoral period of the Bundestag. | 100.0% (22,322) | 1 |
+| `title` | Title of the procedure. | 100.0% (22,322) | 20,955 |
+| `initiators` | Initiators, e.g. Bundesregierung, Bundesrat or a parliamentary group. | 42.1% (9,387) | 86 |
+| `subject_areas` | Subject areas (Sachgebiete) of the DIP. | 28.1% (6,265) | 28 |
+| `descriptors` | Subject descriptors of the DIP thesaurus. | 87.9% (19,614) | 8,076 |
+| `consent_required` | Whether the consent of the Bundesrat is required, from the latest statement of the DIP (bill, Bundestag decision or promulgation); null if not stated. | 2.8% (624) | 2 |
+| `status` | Current status (Beratungsstand). | 84.2% (18,799) | 26 |
+| `previous_status` | Status at the previous observation; null for new procedures. | 5.0% (1,107) | 15 |
 | `gesta_id` | GESTA id of a bill. | 2.8% (623) | 460 |
-| `dip_updated_at` | Last update of the procedure in the DIP (UTC). | 100.0% (22,197) | 10,270 |
-| `latest_document_date` | Date of the latest document of the procedure (DIP field datum), e.g. of the printed paper or plenary record that set the current status. | 100.0% (22,187) | 418 |
+| `dip_updated_at` | Last update of the procedure in the DIP (UTC). | 100.0% (22,322) | 10,371 |
+| `latest_document_date` | Date of the latest document of the procedure (DIP field datum), e.g. of the printed paper or plenary record that set the current status. | 100.0% (22,312) | 419 |
 
 </details>
 
