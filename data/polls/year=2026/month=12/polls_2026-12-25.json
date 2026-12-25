@@ -1,0 +1,3 @@
+[
+{"record_id":"dawum:4419","revision":0,"dataset":"polls","schema_version":"1.2","observed_at":"2026-12-25T07:45:24Z","source_id":"dawum","source_url":"https://api.dawum.de/","license":"ODbL-1.0","jurisdiction":"DE","backfilled":false,"poll_id":"4419","parliament":"Bundestag","institute":"Forsa","tasker":"RTL / n-tv","method":"Telephone","fieldwork_start":"2026-12-15","fieldwork_end":"2026-12-21","published_date":"2026-12-22","sample_size":2502,"results":{"AFD":28.0,"CDU_CSU":20.0,"GRUENE":16.0,"SPD":15.0,"LINKE":10.0,"FDP":3.0},"others_share":8.0}
+]

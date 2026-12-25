@@ -1,11 +1,11 @@
 {
 "version": 1,
 "collectors": {
-"bundestag_votes": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-11-24", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"},
-"feeds": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-10-20", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"},
-"parliamentary_procedures": {"consecutive_failures": 0, "cursor": {"aktualisiert": "2026-12-22T08:27:27+01:00"}, "first_run": "2026-10-19", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"},
+"bundestag_votes": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-11-24", "last_complete": "2026-12-25T07:35:30Z", "last_error": null, "last_run": "2026-12-25T07:35:30Z", "last_success": "2026-12-25T07:35:30Z"},
+"feeds": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-10-20", "last_complete": "2026-12-25T07:35:30Z", "last_error": null, "last_run": "2026-12-25T07:35:30Z", "last_success": "2026-12-25T07:35:30Z"},
+"parliamentary_procedures": {"consecutive_failures": 0, "cursor": {"aktualisiert": "2026-12-23T16:59:57+01:00"}, "first_run": "2026-10-19", "last_complete": "2026-12-25T07:35:30Z", "last_error": null, "last_run": "2026-12-25T07:35:30Z", "last_success": "2026-12-25T07:35:30Z"},
 "politicians": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-10-19", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"},
-"polls": {"consecutive_failures": 0, "cursor": {"last_update": "2026-12-21T19:00:35+01:00"}, "first_run": "2026-10-19", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"},
+"polls": {"consecutive_failures": 0, "cursor": {"last_update": "2026-12-22T14:23:23+01:00"}, "first_run": "2026-10-19", "last_complete": "2026-12-25T07:35:30Z", "last_error": null, "last_run": "2026-12-25T07:35:30Z", "last_success": "2026-12-25T07:35:30Z"},
 "wikipedia_pageviews": {"consecutive_failures": 0, "cursor": {}, "first_run": "2026-10-19", "last_complete": "2026-12-22T07:28:53Z", "last_error": null, "last_run": "2026-12-22T07:28:53Z", "last_success": "2026-12-22T07:28:53Z"}
 }
 }
