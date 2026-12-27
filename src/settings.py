@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-6"
 USER_AGENT = "GermanPoliticsDataset/0.1 (+https://github.com/kleinnconrad/dataset.politics.germany)"
 
 
@@ -94,15 +94,15 @@ class Settings:
     """Settings that can be changed per run without code changes.
 
     Attributes:
-        gemini_model (str): Gemini model id used for the annotation.
-        gemini_api_key (Optional[str]): Gemini API key; None disables the annotation.
+        claude_model (str): Claude model id used for the annotation.
+        anthropic_api_key (Optional[str]): Key of the Claude API; None disables the annotation.
         dip_api_key (Optional[str]): API key of the Bundestag DIP; None disables
             the procedures collector.
-        max_gemini_calls_per_run (int): Upper bound for Gemini calls in one run,
+        max_claude_calls_per_run (int): Upper bound for Claude calls in one run,
             including retries.
         max_annotations_per_run (int): Maximum number of news articles and press
             releases annotated in one run; further items are stored without labels.
-        gemini_concurrency (int): Number of Gemini requests sent at the same time.
+        claude_concurrency (int): Number of Claude requests sent at the same time.
         news_lookback_hours (int): Feed and sitemap items published longer ago
             are ignored.
         fetch_pages (bool): Whether article pages are fetched for metadata and
@@ -114,12 +114,12 @@ class Settings:
             None runs all that are due.
         output_dir (Path): Folder for the datasets and ``state/``.
     """
-    gemini_model: str = DEFAULT_GEMINI_MODEL
-    gemini_api_key: Optional[str] = None
+    claude_model: str = DEFAULT_CLAUDE_MODEL
+    anthropic_api_key: Optional[str] = None
     dip_api_key: Optional[str] = None
-    max_gemini_calls_per_run: int = 50
+    max_claude_calls_per_run: int = 50
     max_annotations_per_run: int = 400
-    gemini_concurrency: int = 4
+    claude_concurrency: int = 4
     news_lookback_hours: int = 96
     fetch_pages: bool = True
     run_deadline_minutes: int = 25
@@ -141,12 +141,12 @@ class Settings:
         collectors_raw = os.getenv("COLLECTORS", "").strip()
         collectors = tuple(name.strip() for name in collectors_raw.split(",") if name.strip()) or None
         return cls(
-            gemini_model=os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL,
-            gemini_api_key=_env_secret("GEMINI_API_KEY"),
+            claude_model=os.getenv("CLAUDE_MODEL", "").strip() or DEFAULT_CLAUDE_MODEL,
+            anthropic_api_key=_env_secret("ANTHROPIC_API_KEY"),
             dip_api_key=_env_secret("DIP_API_KEY"),
-            max_gemini_calls_per_run=_env_int("MAX_GEMINI_CALLS_PER_RUN", cls.max_gemini_calls_per_run),
+            max_claude_calls_per_run=_env_int("MAX_CLAUDE_CALLS_PER_RUN", cls.max_claude_calls_per_run),
             max_annotations_per_run=_env_int("MAX_ANNOTATIONS_PER_RUN", cls.max_annotations_per_run),
-            gemini_concurrency=_env_int("GEMINI_CONCURRENCY", cls.gemini_concurrency),
+            claude_concurrency=_env_int("CLAUDE_CONCURRENCY", cls.claude_concurrency),
             news_lookback_hours=_env_int("NEWS_LOOKBACK_HOURS", cls.news_lookback_hours),
             fetch_pages=_env_bool("NEWS_FETCH_PAGES", cls.fetch_pages),
             run_deadline_minutes=_env_int("RUN_DEADLINE_MINUTES", cls.run_deadline_minutes),

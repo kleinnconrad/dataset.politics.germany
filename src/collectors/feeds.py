@@ -1,5 +1,5 @@
 """
-Collects news articles and press releases and labels them with Gemini.
+Collects news articles and press releases and labels them with Claude.
 
 For every due source of ``config/sources.toml`` the collector reads the RSS
 or Atom feeds and, for outlets, the news sitemap. Of the new political items
@@ -7,7 +7,7 @@ published within NEWS_LOOKBACK_HOURS, up to MAX_ANNOTATIONS_PER_RUN are
 annotated: press releases first, then news items in turns across the
 outlets. For these, the article page is fetched where robots.txt and the
 text-and-data-mining reservation permit (metadata and lead text), the item is
-labelled by Gemini in batches, and the metadata record and the annotation
+labelled by Claude in batches, and the metadata record and the annotation
 record are written. The other new items are written as metadata records from
 the feed data, without labels, so that the item counts per source stay
 complete. Texts are not stored. Sources that refuse automated requests are
@@ -28,7 +28,7 @@ from typing import Any, Optional, Union
 
 import feedparser
 
-from annotation import BATCH_SIZE, AnnotationInput, GeminiAnnotator, RunStopError, TransientAnnotationError
+from annotation import BATCH_SIZE, AnnotationInput, ClaudeAnnotator, RunStopError, TransientAnnotationError
 from collectors.base import Collector, CollectorResult, CollectorSkipped, RunContext
 from content import PageInfo, clean_text, parse_datetime, parse_page
 from entities import PoliticianIndex, load_politicians
@@ -128,7 +128,7 @@ class Prepared:
     Attributes:
         candidate (Candidate): The item.
         record (Union[NewsItemRecord, PressReleaseRecord]): The metadata record.
-        annotation_input (AnnotationInput): Text sent to Gemini.
+        annotation_input (AnnotationInput): Text sent to Claude.
         extra_keys (list[str]): Further seen keys (e.g. the canonical URL).
     """
     candidate: Candidate
@@ -293,15 +293,15 @@ def interleave(groups: Sequence[Sequence[Candidate]]) -> Iterator[Candidate]:
 
 
 class FeedsCollector(Collector):
-    """Writes news items, press releases and their Gemini annotations."""
+    """Writes news items, press releases and their Claude annotations."""
     name = "feeds"
     datasets = (NEWS, PRESS, ANNOTATIONS)
 
-    def __init__(self, annotator: Optional[GeminiAnnotator], config_path: Path = CONFIG_PATH) -> None:
+    def __init__(self, annotator: Optional[ClaudeAnnotator], config_path: Path = CONFIG_PATH) -> None:
         """Initializes the collector.
 
         Args:
-            annotator: The Gemini annotator; None is allowed only in dry-run mode.
+            annotator: The Claude annotator; None is allowed only in dry-run mode.
             config_path: Path of the source configuration.
         """
         self._annotator = annotator
@@ -535,7 +535,7 @@ class FeedsCollector(Collector):
             CollectorSkipped: If no annotator is available outside dry-run mode.
         """
         if self._annotator is None and not ctx.dry_run:
-            raise CollectorSkipped("GEMINI_API_KEY is not set")
+            raise CollectorSkipped("ANTHROPIC_API_KEY is not set")
         config = load_config(self._config_path)
         health = SourceHealthStore.load(ctx.settings.state_dir)
         cutoff = ctx.started - timedelta(hours=ctx.settings.news_lookback_hours)
@@ -595,8 +595,8 @@ class FeedsCollector(Collector):
         ctx.save_seen()
         counters["source_status"] = health.status_counts([s.id for s in config.active_sources])
         if self._annotator is not None:
-            counters["gemini_model"] = self._annotator.model
-            counters["gemini_usage"] = vars(self._annotator.usage).copy()
+            counters["annotation_model"] = self._annotator.model
+            counters["annotation_usage"] = vars(self._annotator.usage).copy()
         return CollectorResult(counters=dict(counters), error=error, complete=complete and processed)
 
     @staticmethod
@@ -650,7 +650,7 @@ class FeedsCollector(Collector):
                  counters: dict[str, Any]) -> tuple[Optional[str], bool]:
         """Fetches pages, annotates in batches and writes the records.
 
-        Up to GEMINI_CONCURRENCY batches are annotated at the same time while
+        Up to CLAUDE_CONCURRENCY batches are annotated at the same time while
         the pages of the next items are fetched; the results are written in
         the order of the batches. Items that are not annotated, because they
         are beyond the cap, because the annotation stopped or because the run
@@ -671,7 +671,7 @@ class FeedsCollector(Collector):
         pending: list[Prepared] = []
         in_flight: deque[tuple[list[Prepared], Optional[Future[list[Optional[ItemAnnotation]]]]]] = deque()
         buffers: dict[str, list[Any]] = {NEWS: [], PRESS: [], ANNOTATIONS: []}
-        concurrency = ctx.settings.gemini_concurrency
+        concurrency = ctx.settings.claude_concurrency
 
         def flush() -> None:
             for dataset, records in buffers.items():
@@ -697,7 +697,7 @@ class FeedsCollector(Collector):
                     if stop_reason is None:
                         stop_reason = str(e)
                         logger.error("Annotation stopped: %s", e)
-                        if "MAX_GEMINI_CALLS_PER_RUN" not in stop_reason:
+                        if "MAX_CLAUDE_CALLS_PER_RUN" not in stop_reason:
                             error = f"annotation stopped: {stop_reason}"
             for prepared, label in zip(batch, labels):
                 # A TDM reservation found after the batch was sent excludes the whole source
@@ -722,7 +722,7 @@ class FeedsCollector(Collector):
                 write_oldest()
 
         def submit(executor: ThreadPoolExecutor) -> None:
-            """Sends the pending items to Gemini, keeping at most ``concurrency`` batches in flight."""
+            """Sends the pending items to Claude, keeping at most ``concurrency`` batches in flight."""
             if not pending:
                 return
             batch = list(pending)
@@ -737,7 +737,7 @@ class FeedsCollector(Collector):
 
         leftover: list[Candidate] = []
         processed = True
-        with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="gemini") as executor:
+        with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="claude") as executor:
             for position, candidate in enumerate(selected):
                 write_ready()
                 if stop_reason is not None or ctx.past_deadline():

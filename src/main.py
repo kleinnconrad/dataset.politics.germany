@@ -14,7 +14,7 @@ from typing import Optional
 
 from dotenv import load_dotenv
 
-from annotation import GeminiAnnotator
+from annotation import ClaudeAnnotator
 from pipeline import BACKFILL_COLLECTORS, COLLECTOR_ORDER, build_collectors, run_pipeline
 from settings import Settings
 
@@ -50,7 +50,7 @@ def parse_args(argv: Optional[list[str]]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Runs the German politics dataset pipeline.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true",
-                      help="read the sources without fetching pages, calling Gemini or writing data")
+                      help="read the sources without fetching pages, calling Claude or writing data")
     mode.add_argument("--backfill", action="store_true",
                       help="import the history of the structured collectors without the per-run caps "
                            f"(default collectors: {', '.join(BACKFILL_COLLECTORS)}); no feeds")
@@ -99,8 +99,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         settings = replace(settings, collectors=settings.collectors or BACKFILL_COLLECTORS)
     feeds_selected = settings.collectors is None or "feeds" in settings.collectors
     annotator = None
-    if feeds_selected and not args.dry_run and settings.gemini_api_key:
-        annotator = GeminiAnnotator(settings)
+    if feeds_selected and not args.dry_run and settings.anthropic_api_key:
+        annotator = ClaudeAnnotator(settings)
     logger.info("Output folder: %s; run deadline after %d minutes.", settings.output_dir.resolve(),
                 settings.run_deadline_minutes)
     summary = run_pipeline(settings, build_collectors(annotator), dry_run=args.dry_run, backfill=args.backfill)

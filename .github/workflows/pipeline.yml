@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'normal: collect and commit the data; backfill: import the history of all collectors except the feeds and commit it; shadow: collect into a temporary folder and upload it as an artifact; dry-run: run the collectors without writing data, feeds without pages and Gemini'
+        description: 'normal: collect and commit the data; backfill: import the history of all collectors except the feeds and commit it; shadow: collect into a temporary folder and upload it as an artifact; dry-run: run the collectors without writing data, feeds without pages and Claude'
         type: choice
         options:
           - normal
@@ -71,7 +71,7 @@ jobs:
 
     - name: Execute Pipeline
       env:
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
       run: |
         case "$MODE" in

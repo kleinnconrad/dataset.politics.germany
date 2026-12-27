@@ -1,11 +1,11 @@
 """
 Defines the Pydantic models of the German politics dataset.
 
-The models that Gemini fills (``ItemAnnotation`` and its parts) are separate
+The models that Claude fills (``ItemAnnotation`` and its parts) are separate
 from the records written to disk (subclasses of ``RecordBase``).
-Vocabularies are ``Literal`` aliases, because google-genai drops the field
-descriptions of ``Enum`` classes when it builds the response schema. All
-fields of the models sent to Gemini are required; absence is expressed with
+Vocabularies are ``Literal`` aliases, so that the response schema lists their
+values next to the field descriptions. All
+fields of the models sent to Claude are required; absence is expressed with
 "Not applicable", an empty list or null.
 """
 import types
@@ -73,7 +73,7 @@ ProcedureChange = Literal["new", "status_changed", "updated"]
 
 
 # ---------------------------------------------------------------------------
-# Models filled by Gemini
+# Models filled by Claude
 # ---------------------------------------------------------------------------
 
 class PartyMention(BaseModel):
@@ -217,10 +217,10 @@ class PressReleaseRecord(RecordBase):
 
 
 class TextAnnotationRecord(RecordBase):
-    """Gemini labels of one news article or press release."""
+    """Labels of one news article or press release, assigned by a language model."""
     item_dataset: ItemDataset = Field(description="Dataset of the annotated item.")
     item_id: str = Field(description="record_id of the annotated item.")
-    model: str = Field(description="Gemini model that produced the labels.")
+    model: str = Field(description="Language model that produced the labels.")
     extraction_hash: str = Field(description="Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions.")
     content_basis: ContentBasis = Field(description="Text the model saw: title only, title and teaser, or lead text.")
     is_political: bool = Field(description="Whether the item is about politics.")

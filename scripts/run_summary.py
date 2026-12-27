@@ -3,7 +3,7 @@ Writes a Markdown summary of the latest pipeline run for the notification commen
 
 The summary is built from the last line of ``data/state/run_log.jsonl``: the
 status and records of each collector, the counts of the feeds collector and
-the Gemini tokens with an estimate of their cost. The notification workflow
+the Claude tokens with an estimate of their cost. The notification workflow
 posts it as a commit comment that mentions the repository owner, so that
 GitHub sends an email.
 
@@ -21,11 +21,11 @@ from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
-# List prices of the paid tier in USD per million tokens (input, output including thinking), as of
-# November 2026. Update them when Google changes the prices or the pipeline uses another model.
-GEMINI_PRICES_USD_PER_M: dict[str, tuple[float, float]] = {
-    "gemini-2.5-flash": (0.30, 2.50),
-    "gemini-3.5-flash-lite": (0.30, 2.50),
+# List prices of the Claude API in USD per million tokens, as of December 2026; the output includes the thinking.
+# Update them when the prices change or the pipeline uses another model.
+CLAUDE_PRICES_USD_PER_M: dict[str, dict[str, float]] = {
+    "claude-sonnet-5-6": {"input_tokens": 2.00, "cache_write_tokens": 2.50, "cache_read_tokens": 0.10,
+                          "output_tokens": 10.00},
 }
 
 
@@ -50,22 +50,20 @@ def last_entry(run_log: Path, not_before: Optional[datetime] = None) -> Optional
     return entry
 
 
-def gemini_cost(model: Optional[str], usage: dict[str, Any]) -> Optional[float]:
-    """Estimates the cost of the Gemini tokens of a run.
+def claude_cost(model: Optional[str], usage: dict[str, Any]) -> Optional[float]:
+    """Estimates the cost of the Claude tokens of a run.
 
     Args:
-        model: The Gemini model id.
-        usage: Token counts as written by the feeds collector.
+        model: The Claude model id.
+        usage: Token counts as written by the feeds collector; the output tokens include the thinking tokens.
 
     Returns:
         Optional[float]: The cost in USD, or None if no price is known for the model.
     """
-    prices = GEMINI_PRICES_USD_PER_M.get(model or "")
+    prices = CLAUDE_PRICES_USD_PER_M.get(model or "")
     if prices is None:
         return None
-    input_price, output_price = prices
-    output_tokens = usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0)
-    return (usage.get("prompt_tokens", 0) * input_price + output_tokens * output_price) / 1_000_000
+    return sum(usage.get(kind, 0) * price for kind, price in prices.items()) / 1_000_000
 
 
 def _duration_minutes(entry: dict[str, Any]) -> Optional[float]:
@@ -116,15 +114,16 @@ def build_summary(entry: Optional[dict[str, Any]], conclusion: str, run_url: Opt
         lines.extend(["", f"**Feeds:** {counters.get('items_new', 0):,} new items from "
                           f"{counters.get('sources_ok', 0)} sources; {counters.get('annotated', 0):,} annotated, "
                           f"{counters.get('beyond_cap', 0) + counters.get('not_annotated', 0):,} stored without labels."])
-    usage = counters.get("gemini_usage")
+    usage = counters.get("annotation_usage")
     if usage:
-        model = counters.get("gemini_model")
-        cost = gemini_cost(model, usage)
+        model = counters.get("annotation_model")
+        cost = claude_cost(model, usage)
         cost_text = (f"estimated cost ${cost:.2f} at the list prices of {model}" if cost is not None
                      else f"no price known for {model}")
-        lines.append(f"**Gemini:** {usage.get('calls', 0)} calls; {usage.get('prompt_tokens', 0):,} input, "
-                     f"{usage.get('output_tokens', 0):,} output and {usage.get('thinking_tokens', 0):,} "
-                     f"thinking tokens; {cost_text}.")
+        read = usage.get("input_tokens", 0) + usage.get("cache_write_tokens", 0) + usage.get("cache_read_tokens", 0)
+        lines.append(f"**Claude:** {usage.get('calls', 0)} calls; {read:,} input tokens "
+                     f"({usage.get('cache_read_tokens', 0):,} from the cache) and {usage.get('output_tokens', 0):,} "
+                     f"output tokens ({usage.get('thinking_tokens', 0):,} for thinking); {cost_text}.")
     return "\n".join(lines) + "\n"
 
 

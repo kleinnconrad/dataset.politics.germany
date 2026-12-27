@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       search:
-        description: 'Search for new sources with Gemini and Google Search'
+        description: 'Search for new sources with Claude and web search'
         type: boolean
         default: true
 
@@ -46,7 +46,7 @@ jobs:
 
     - name: Review Sources
       env:
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       run: |
         args=(--report "$RUNNER_TEMP/source_review.md")
         if [ "$SEARCH" = "off" ]; then
