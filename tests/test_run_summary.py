@@ -49,7 +49,7 @@ def test_summary_lists_collectors_feeds_and_claude_cost() -> None:
     assert "| `feeds` | ok | news_items 1,200, press_releases 110, text_annotations 400 |" in text
     assert "| `roll_call_votes` | failed (FetchError: HTTP 500) |  |" in text
     assert "400 annotated, 910 stored without labels" in text
-    assert "estimated cost $1.12 at the list prices of claude-sonnet-5-6" in text
+    assert "estimated cost $1.12 at the prices of claude-sonnet-5-6" in text
 
 
 def test_entry_of_an_earlier_run_is_ignored(tmp_path: Path) -> None:
@@ -68,3 +68,9 @@ def test_main_writes_the_summary_file(tmp_path: Path) -> None:
     assert run_summary.main(["--run-log", str(log), "--output", str(output), "--conclusion", "success",
                              "--not-before", "2026-10-20T00:06:30Z"]) == 0
     assert "German politics pipeline: **success**" in output.read_text(encoding="utf-8")
+
+
+def test_answers_of_message_batches_cost_half() -> None:
+    usage = {"calls": 1, "output_tokens": 1_000_000}
+    counters = {"annotation_model": "claude-sonnet-5-6", "annotation_usage": usage, "annotation_batch_usage": usage}
+    assert run_summary.annotation_cost(counters) == pytest.approx(10.00 + 5.00)
