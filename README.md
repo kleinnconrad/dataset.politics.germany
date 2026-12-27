@@ -4,7 +4,7 @@
 > [!IMPORTANT]
 > **The DIP API key expires on 31 May 2027.** Before that date, take the current key from the [DIP help page](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api), replace the repository secret `DIP_API_KEY` (**Settings > Secrets and variables > Actions**) and the value in your local `.env`, and update the expiry date in `.github/workflows/pipeline.yml` (`DIP_KEY_VALID_UNTIL`) and in this note. The pipeline workflow shows a warning from 45 days before the date and fails from 14 days before, so that GitHub sends a notification.
 
-A dataset of German politics for political analysis and the prediction of elections and other political events. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays) for at most 30 minutes. It collects opinion polls, roll-call votes, parliamentary procedures, Wikipedia pageviews, news articles and press releases from public APIs, feeds and websites without bot protection, labels the news and press releases with Google Gemini (`gemini-3.5-flash-lite`), and stores everything as partitioned JSON files in this repository.
+A dataset of German politics for political analysis and the prediction of elections and other political events. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays). It collects opinion polls, roll-call votes, parliamentary procedures, Wikipedia pageviews, news articles and press releases from public APIs, feeds and websites without bot protection, labels the news and press releases with Claude (`claude-sonnet-5-6`), and stores everything as partitioned JSON files in this repository.
 
 The repository [kleinnconrad/dataset.monitoring](https://github.com/kleinnconrad/dataset.monitoring) monitors this dataset together with the other dataset repositories. Its [site](https://kleinnconrad.github.io/dataset.monitoring/), rebuilt once a week, shows whether each pipeline is healthy and up to date, lists the tables with their columns, and runs SQL queries in the browser on the records of the last 14 days; the tables of this dataset are in the schema `politics`.
 
@@ -134,7 +134,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `wikipedia_pageviews` | 8,832 | 8,832 | 10 | 2026-10-19 to 2026-12-22 | Daily views of the German Wikipedia article of a party or politician. |
 | `news_items` | 57,014 | 56,979 | 21 | 2026-10-20 to 2026-12-25 | Metadata of one news article. The text is not stored. |
 | `press_releases` | 2,463 | 2,447 | 21 | 2026-10-20 to 2026-12-25 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 8,628 | 8,628 | 21 | 2026-10-20 to 2026-12-25 | Gemini labels of one news article or press release. |
+| `text_annotations` | 8,628 | 8,628 | 21 | 2026-10-20 to 2026-12-25 | Labels of one news article or press release, assigned by a language model. |
 | `roll_call_votes` | 270 | 270 | 8 | 2026-10-19 to 2026-12-22 | One roll-call vote (namentliche Abstimmung) in the Bundestag. |
 | `mp_votes` | 187,167 | 187,167 | 8 | 2026-10-19 to 2026-12-22 | The vote of one member in one roll-call vote. |
 | `parliamentary_procedures` | 23,728 | 21,836 | 21 | 2026-10-19 to 2026-12-25 | One parliamentary procedure (Vorgang) in the DIP, recorded when it appears or changes. |
@@ -395,7 +395,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (8,628) | 1 |
 | `item_dataset` | Dataset of the annotated item. | 100.0% (8,628) | 2 |
 | `item_id` | record_id of the annotated item. | 100.0% (8,628) | 8,609 |
-| `model` | Gemini model that produced the labels. | 100.0% (8,628) | 2 |
+| `model` | Language model that produced the labels. | 100.0% (8,628) | 2 |
 | `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (8,628) | 10 |
 | `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (8,628) | 3 |
 | `is_political` | Whether the item is about politics. | 100.0% (8,628) | 2 |
@@ -551,7 +551,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `wikipedia_pageviews` | Daily views of the German Wikipedia articles of parties (since July 2015) and members of parliament | Wikimedia | event |
 | `news_items` | Metadata of political news articles of German outlets | RSS feeds, news sitemaps, article pages | event |
 | `press_releases` | Metadata of press releases of the federal government, ministries, parliaments, parliamentary groups, parties and courts | RSS feeds | event |
-| `text_annotations` | Gemini labels of up to 400 news articles and press releases per run (press releases first): topic, event types, parties and politicians with role and tone, frame, conflicts, polls, upcoming events | Gemini | event |
+| `text_annotations` | Claude labels of up to 400 news articles and press releases per run (press releases first): topic, event types, parties and politicians with role and tone, frame, conflicts, polls, upcoming events | Claude | event |
 | `roll_call_votes` | Roll-call votes of the Bundestag with counts, cohesion and defectors per parliamentary group, and the printed papers (Drucksachen) they refer to | abgeordnetenwatch.de (until 2026-11-13), Deutscher Bundestag (from 2026-11-14) | event |
 | `mp_votes` | The vote of each member in each roll-call vote | abgeordnetenwatch.de (until 2026-11-13), Deutscher Bundestag (from 2026-11-14) | event |
 | `parliamentary_procedures` | Procedures of the Bundestag and Bundesrat (bills, motions, interpellations), recorded when they appear or change | Bundestag DIP | change |
@@ -570,7 +570,7 @@ The table lists the variables that carry content and the dataset (table) that st
 
 **Revisions.** Event datasets store each item once. If a source changes an item (e.g. DAWUM corrects a poll), a new record with the same `record_id` and the next `revision` is written. Change datasets write a record for each observed change. The valid version at time t is the record with the highest revision observed at or before t.
 
-**No full texts.** News articles and press releases are stored as titles, URLs, metadata and derived variables. The lead text that Gemini reads is not stored.
+**No full texts.** News articles and press releases are stored as titles, URLs, metadata and derived variables. The lead text that Claude reads is not stored.
 
 **Annotated sample.** Every new political item of a run is stored in `news_items` or `press_releases`. Up to 400 of them are annotated: all press releases, then news items in turns across the outlets, newest first. The other items are stored from the feed data without labels, so that the item counts per outlet stay complete and the annotated sample can be weighted against them.
 
@@ -748,7 +748,7 @@ erDiagram
     text_annotations {
         string item_dataset "news_items or press_releases"
         string item_id FK "record_id of the item"
-        string model "Gemini model"
+        string model "Language model"
         string extraction_hash "hash of prompt, schema and settings"
         string content_basis "text the model saw"
         bool is_political "item is about politics"
@@ -809,7 +809,7 @@ erDiagram
 ## Example Records
 
 One record per dataset, taken from the data the pipeline collected. Most examples are linked:
-- **News and annotation:** the Bild article on the Berlin coalition talks (`news_items`) has its Gemini labels in `text_annotations` (`item_id`).
+- **News and annotation:** the Bild article on the Berlin coalition talks (`news_items`) has its labels in `text_annotations` (`item_id`).
 - **Politician:** the labels name politician `79412`, Alexander Dobrindt; 79412 is his abgeordnetenwatch id, which the records written before the switch to the Bundestag master data use as `politician_id`. In `politicians` he has the Bundestag id `11003516` and the field `abgeordnetenwatch_id` `79412`. He appears in `politicians`, in `wikipedia_pageviews` (`entity_id`) and in `mp_votes` (`politician_id`).
 - **Vote:** his vote belongs to roll-call vote `6731` in `roll_call_votes` (`vote_id`).
 
@@ -1180,7 +1180,7 @@ The values are unchanged from the data files, where each record is one line; her
 </details>
 
 <details>
-<summary><code>text_annotations</code>: the Gemini labels of the Bild article above</summary>
+<summary><code>text_annotations</code>: the labels of the Bild article above</summary>
 
 ```json
 {
@@ -1296,7 +1296,7 @@ sequenceDiagram
     participant DAWUM as DAWUM
     participant Wiki as Wikimedia / Wikidata
     participant Web as Feeds and pages
-    participant Gemini as Gemini API
+    participant Claude as Claude API
     participant Store as storage.py / state.py
 
     Action->>Run: Pipeline run (Tuesdays and Fridays, 02:07 Europe/Berlin)
@@ -1305,8 +1305,8 @@ sequenceDiagram
     Run->>Web: Feeds and news sitemaps of all due sources
     loop Up to 400 new items (press releases first), in turns across the sources
         Run->>Web: Article page (metadata, lead text), where permitted
-        Run->>Gemini: Batches of 10 items, up to 4 at the same time
-        Gemini-->>Run: Labels per item
+        Run->>Claude: One message batch with 10 items per request
+        Claude-->>Run: Labels per item
         Run->>Store: Items and annotations (every 100 items)
     end
     Run->>Store: Further new items without labels
@@ -1319,7 +1319,7 @@ sequenceDiagram
 
 The feeds run right after the politician registry, because news items leave the feeds after a few days; the data of the later collectors can also be fetched by a later run. `politicians` and `wikipedia_pageviews` run once a week, six days or more after their last complete run; pageviews are fetched for all days since the last stored day, so no day is lost.
 
-**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 30 minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels.
+**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 130 minutes. The time spent waiting for the message batch of the annotation (at most 60 minutes, and 10 to cancel it) is added to the deadline, and the labels of prepared items may be requested for 10 more minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels.
 
 Each collector runs in isolation: a failure is logged in `data/state/collectors.json` and the run log, the other collectors continue, and the data already written is kept. The run then ends with exit code 1, so that the workflow fails visibly.
 
@@ -1346,8 +1346,8 @@ polls = duckdb.sql("select * from read_json('data/polls/**/*.json', hive_partiti
 
 | Workflow | Schedule | Purpose |
 |---|---|---|
-| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 30 minutes), updates the overview and commits `data/` and `README.md` |
-| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, annotated items, Gemini tokens and estimated cost) as a commit comment that mentions the repository owner |
+| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 130 minutes), updates the overview and commits `data/` and `README.md` |
+| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, annotated items, Claude tokens and estimated cost) as a commit comment that mentions the repository owner |
 | `source_review.yml` | First day of every month, 07:17 Europe/Berlin | Checks the sources and proposes changes of `config/sources.toml` as a pull request |
 | `ci.yml` | Pull requests, pushes to `main` | Lint, tests and commit message checks |
 
@@ -1356,17 +1356,17 @@ polls = duckdb.sql("select * from read_json('data/polls/**/*.json', hive_partiti
 **Source review.** `source_review.yml` (code in [src/source_review.py](src/source_review.py)) proposes changes of `config/sources.toml` as a pull request from the branch `source-review`; they take effect when the pull request is merged. The description lists every change with its reason.
 - **Removals:** sources that are `blocked` or `tdm_reserved`, that are `broken` and still fail, that have no working feed left, whose robots.txt requires a crawl delay above 120 seconds, or that yielded no political item in 90 days. A removed source keeps its entry with `removed` and `removed_reason`, so that its coverage period stays known. To keep a source with low yield, set `keep = true` in its entry.
 - **Fixes:** feeds that return HTTP 404 or 410, are disallowed by robots.txt or whose newest item is older than 180 days are removed; feeds that moved permanently get their new URL. Page fetching is turned off where robots.txt states a TDM reservation in natural language or requires a crawl delay above 10 seconds.
-- **Additions:** Gemini with Google Search looks for the official press-release feeds of the federal government and its ministries, of Bundestag groups and parties with seats that have no press source and of state governments without one, and for regional dailies in states without one. The feeds of a candidate are the proposed ones and those linked on its homepage; an HTML page among them, such as the overview page of the feeds of a ministry, is read for further feed links, and the proposed feeds are checked also when the homepage fails. Each candidate is checked with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, and recent items (a press release in the last 60 days, or five political articles in the last 7 days). At most five sources are added per review, with `added` set to the review date.
+- **Additions:** Claude with web search looks for the official press-release feeds of the federal government and its ministries, of Bundestag groups and parties with seats that have no press source and of state governments without one, and for regional dailies in states without one. The feeds of a candidate are the proposed ones and those linked on its homepage; an HTML page among them, such as the overview page of the feeds of a ministry, is read for further feed links, and the proposed feeds are checked also when the homepage fails. Each candidate is checked with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, and recent items (a press release in the last 60 days, or five political articles in the last 7 days). At most five sources are added per review, with `added` set to the review date.
 - **Duplicates:** a candidate whose homepage redirects to a listed host, or whose feeds are all listed already (for example a ministry under its former name), is not added. The search prompt for the federal government lists the federal institutions that are in the list.
 - **Exclusions:** rejected candidates are added to the `[[excluded]]` entries with their attributes, so that the search does not propose them again. Blocked, TDM-reserved and duplicate candidates stay excluded until the entry is changed by hand. Every review checks the candidates without a usable feed, without recent items or with a crawl delay above 120 seconds again, without a search request, and adds them when they pass.
 
-Hosts that blocked automated requests or reserved TDM are not requested again. The review sends about four Gemini requests with Google Search per month, which cost a few cents. A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review starts `ci.yml` on its branch. The next review rebuilds the branch, so merge or close the pull request before the first day of the next month. A manual run can turn the search off.
+Hosts that blocked automated requests or reserved TDM are not requested again. The review sends about four Claude requests with web search per month, which cost an estimated 1 to 2 US dollars (up to eight web searches of 0.01 US dollars per request, and the tokens). A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review starts `ci.yml` on its branch. The next review rebuilds the branch, so merge or close the pull request before the first day of the next month. A manual run can turn the search off.
 
 **Manual runs.** The workflows can be started by hand: open the **Actions** tab, select **German Politics Pipeline** (or **Source Review**, **CI**), click **Run workflow**, and choose the branch and the inputs. The button appears once the workflow file is on the default branch. The modes of `pipeline.yml`:
 - `normal`: same as the scheduled run; commits the data.
 - `backfill`: imports the history of all collectors except the feeds, without the per-run caps and the weekly interval, and commits it (timeout 90 minutes, deadline 85 minutes). Run it once before the first `normal` run (see [Setup](#setup)).
 - `shadow`: runs on a copy of the state in a temporary folder and uploads the output as an artifact; nothing is committed. Uses the same API keys and quotas.
-- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Gemini calls). The workflow log lists the new items per source and the counts.
+- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Claude calls). The workflow log lists the new items per source and the counts.
 
 The input `collectors` restricts a manual run to a comma-separated list of collectors, e.g. `feeds`; selected collectors run even if they are not due. For a first test, start with `dry-run` and `collectors` set to `feeds` (checks access to the sources and the number of new items per source), then `backfill`, then `shadow` (checks the API keys and a regular run without committing), then `normal`.
 
@@ -1374,12 +1374,13 @@ The input `collectors` restricts a manual run to a comma-separated list of colle
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | none | Gemini API key (required for news and press releases) |
+| `ANTHROPIC_API_KEY` | none | Key of the Claude API (required for news and press releases) |
 | `DIP_API_KEY` | none | Bundestag DIP API key (required for the procedures) |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model for the annotation and the search of the source review; stored in every annotation record. A Gemini 3 or later model: the requests set a thinking level, which Gemini 2.5 models reject |
-| `MAX_GEMINI_CALLS_PER_RUN` | 50 | Gemini requests per run, including retries |
+| `CLAUDE_MODEL` | `claude-sonnet-5-6` | Model for the annotation and the search of the source review; stored in every annotation record |
+| `MAX_CLAUDE_CALLS_PER_RUN` | 50 | Claude requests per run, including the answers of the message batch and retries |
 | `MAX_ANNOTATIONS_PER_RUN` | 400 | News articles and press releases annotated per run; further new items are stored without labels |
-| `GEMINI_CONCURRENCY` | 4 | Gemini requests sent at the same time; 1 for the free tier of the Gemini API |
+| `CLAUDE_BATCH_WAIT_MINUTES` | 60 | Minutes to wait for the answers of the Message Batches API; the open requests are then canceled and sent as normal requests |
+| `CLAUDE_CONCURRENCY` | 4 | Normal Claude requests sent at the same time |
 | `NEWS_LOOKBACK_HOURS` | 96 | Age limit of new feed and sitemap items |
 | `NEWS_FETCH_PAGES` | on | Fetch article pages for metadata and lead text |
 | `RUN_DEADLINE_MINUTES` | 25 | Minutes after the start after which the collectors start no new work (85 in `backfill` runs) |
@@ -1399,7 +1400,7 @@ uv run python src/generate_dataset_overview.py                   # README overvi
 uv run python src/source_review.py --report review.md --no-search # source review; changes config/sources.toml
 ```
 
-Secrets are read from a `.env` file in the repository root (`GEMINI_API_KEY=...`, `DIP_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_politics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `politicians`, `feeds`, `bundestag_votes`, `parliamentary_procedures`, `polls` and `wikipedia_pageviews`. The pipeline removes the entries of retired collectors (`RETIRED_COLLECTORS`, currently `roll_call_votes`) from `data/state/collectors.json` at the start of a run.
+Secrets are read from a `.env` file in the repository root (`ANTHROPIC_API_KEY=...`, `DIP_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_politics_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `politicians`, `feeds`, `bundestag_votes`, `parliamentary_procedures`, `polls` and `wikipedia_pageviews`. The pipeline removes the entries of retired collectors (`RETIRED_COLLECTORS`, currently `roll_call_votes`) from `data/state/collectors.json` at the start of a run.
 
 ## Continuous Integration
 
@@ -1408,7 +1409,7 @@ The `CI` workflow runs on every pull request and on pushes to `main`:
 | Job | Checks |
 |---|---|
 | `Lint` | `uv.lock` matches `pyproject.toml`; `ruff check`; `actionlint` (including `shellcheck`) on the workflow files |
-| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Gemini client, and check that every module imports with the locked dependencies. |
+| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Claude client, and check that every module imports with the locked dependencies. |
 | `Conventional Commits` | Every commit of a pull request follows the Conventional Commits format (pull requests only) |
 | `CI passed` | Succeeds only if all jobs above succeeded or were skipped; use it as the required status check of `main` |
 
@@ -1422,7 +1423,7 @@ uv run pytest
 
 ## Setup
 
-1. Add the repository secrets `GEMINI_API_KEY` and `DIP_API_KEY` under **Settings > Secrets and variables > Actions**. The current public DIP key is listed on the [DIP help page](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api); it is replaced from time to time.
+1. Add the repository secrets `ANTHROPIC_API_KEY` and `DIP_API_KEY` under **Settings > Secrets and variables > Actions**. The current public DIP key is listed on the [DIP help page](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api); it is replaced from time to time.
 2. Under **Settings > Actions > General > Workflow permissions**, choose read and write permissions, so that the workflows can push, and allow GitHub Actions to create and approve pull requests, so that the source review can open its pull request.
 3. Start `pipeline.yml` once by hand in the mode `backfill` before the first scheduled run. It imports the history: all polls since 2017, the pageviews of the party articles since July 2015 and of the members of parliament for one year, and all procedures of the current electoral period. It takes about 40 minutes. The regular runs then fetch only the changes; without the backfill, they import the history over several runs within the run deadline. The roll-call votes until 2026-11-13 were imported from abgeordnetenwatch, which no longer answers automated requests; `bundestag_votes` reads the votes from 2026-11-14 on.
 
