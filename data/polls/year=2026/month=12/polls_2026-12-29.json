@@ -1,0 +1,3 @@
+[
+{"record_id":"dawum:4420","revision":0,"dataset":"polls","schema_version":"1.2","observed_at":"2026-12-29T08:22:34Z","source_id":"dawum","source_url":"https://api.dawum.de/","license":"ODbL-1.0","jurisdiction":"DE-BW","backfilled":false,"poll_id":"4420","parliament":"Landtag","institute":"INSA","tasker":"BILD","method":"Online","fieldwork_start":"2026-12-10","fieldwork_end":"2026-12-17","published_date":"2026-12-26","sample_size":1000,"results":{"GRUENE":31.0,"CDU":24.0,"AFD":23.0,"SPD":7.0,"LINKE":6.0,"FDP":4.0},"others_share":5.0}
+]
