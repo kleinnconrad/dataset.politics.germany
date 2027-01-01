@@ -167,6 +167,7 @@ fetch_pages = false
 added = 2026-10-19
 
 # feeds: 25 h, 5 h, 3 h; news sitemap: 54 h
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "welt"
 name = "Die Welt"
@@ -176,7 +177,7 @@ owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.welt.de/feeds/section/politik/deutschland.rss", "https://www.welt.de/feeds/section/politik.rss", "https://www.welt.de/feeds/latest.rss"]
 news_sitemap = "https://www.welt.de/sitemaps/newssitemap/newssitemap.xml"
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-19
 
 # feeds: 114 h, 28 h; news sitemap: 56 h; robots.txt states a TDM reservation (§ 44b UrhG) in natural language, therefore fetch_pages = false
@@ -269,6 +270,7 @@ fetch_pages = true
 added = 2026-10-19
 
 # feeds: 77 h, 2 h; news sitemap: 48 h
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "bild"
 name = "Bild"
@@ -278,7 +280,7 @@ owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.bild.de/feed/politik.xml", "https://www.bild.de/feed/alles.xml"]
 news_sitemap = "https://www.bild.de/sitemap-news.xml"
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-19
 
 # feeds: 8814 h; news sitemap: 48 h; robots.txt states a TDM reservation (§ 44b UrhG) in natural language, therefore fetch_pages = false
@@ -633,6 +635,8 @@ jurisdiction = "DE"
 feeds = ["https://bmds.bund.de/feed/rss.xml"]
 fetch_pages = true
 added = 2026-10-19
+removed = 2027-01-01
+removed_reason = "broken since 2026-12-08: robots.txt unreachable (ConnectTimeout): https://bmds.bund.de/robots.txt"
 
 # feeds: 646 h; robots.txt crawl-delay 60 s, therefore one feed and fetch_pages = false; feeds klimaschutz.rss and natur.rss omitted
 [[press_source]]
@@ -1085,9 +1089,9 @@ homepage = "https://www.bremen.de"
 kind = "press_source"
 actor_type = "state_government"
 jurisdiction = "DE-HB"
-status = "no_feed"
-reason = "no readable feed found"
-checked = 2026-12-02
+status = "blocked"
+reason = "homepage blocked (HTTP 403)"
+checked = 2027-01-01
 
 [[excluded]]
 id = "state_he_2"
@@ -1154,3 +1158,47 @@ jurisdiction = "DE-TH"
 status = "no_feed"
 reason = "no readable feed found"
 checked = 2026-12-02
+
+[[excluded]]
+id = "bundeswirtschaftsministerium"
+name = "Bundesministerium für Wirtschaft und Energie"
+homepage = "https://www.bundeswirtschaftsministerium.de"
+kind = "press_source"
+actor_type = "federal_ministry"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2027-01-01
+
+[[excluded]]
+id = "bmftr"
+name = "Bundesministerium für Forschung, Technologie und Raumfahrt"
+homepage = "https://www.bmftr.bund.de"
+kind = "press_source"
+actor_type = "federal_ministry"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2027-01-01
+
+[[excluded]]
+id = "bmleh"
+name = "Bundesministerium für Landwirtschaft, Ernährung und Heimat"
+homepage = "https://www.bmleh.de"
+kind = "press_source"
+actor_type = "federal_ministry"
+jurisdiction = "DE"
+status = "no_feed"
+reason = "no readable feed found"
+checked = 2027-01-01
+
+[[excluded]]
+id = "state_mv_2"
+name = "Staatskanzlei Mecklenburg-Vorpommern"
+homepage = "https://www.regierung-mv.de/Landesregierung/stk/Presse/"
+kind = "press_source"
+actor_type = "state_government"
+jurisdiction = "DE-MV"
+status = "duplicate"
+reason = "homepage redirects to land-mv.de, which is in the list"
+checked = 2027-01-01
