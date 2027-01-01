@@ -1,0 +1,3 @@
+[
+{"record_id":"dawum:4421","revision":0,"dataset":"polls","schema_version":"1.2","observed_at":"2027-01-01T08:15:57Z","source_id":"dawum","source_url":"https://api.dawum.de/","license":"ODbL-1.0","jurisdiction":"DE-NW","backfilled":false,"poll_id":"4421","parliament":"Landtag","institute":"Forsa","tasker":"NRW-Tageszeitungen","method":"Online","fieldwork_start":"2026-12-09","fieldwork_end":"2026-12-16","published_date":"2026-12-29","sample_size":1505,"results":{"CDU":28.0,"AFD":23.0,"GRUENE":18.0,"SPD":15.0,"LINKE":7.0,"FDP":3.0},"others_share":6.0}
+]
